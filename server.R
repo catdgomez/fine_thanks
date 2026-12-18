@@ -548,10 +548,34 @@ function(input, output, session) {
         legendgroup = ctry, marker = list(size = 9, color = col, line = list(color = "white", width = 2)),
         text = ~sprintf("<b>%s</b> %d<br>%s", country, year, yy_fmt(value, v)), hoverinfo = "text")
     }
+
+    # ---- country names at the ends of the lines (these replace the legend)
+    # the last real value of each country, which is where its line ends
+    ends <- d %>% group_by(country) %>% slice_max(year, n = 1) %>% ungroup()
+    # set the height of the chart by hand, so we know how much room a label needs
+    yr   <- range(d$value)
+    pad  <- if (diff(yr) > 0) diff(yr) * 0.08 else max(abs(yr[1]) * 0.05, 0.5)
+    yr   <- yr + c(-pad, pad)
+    # the chart is about 400 pixels tall and a label needs about 28 of them
+    gap  <- diff(yr) * 28 / 400
+    ends$label_y <- spread_labels(ends$value, gap, yr[1] + gap / 2, yr[2] - gap / 2)
+    # each label is a box outlined in the line's colour, joined to the end of the line
+    labels <- map(seq_len(nrow(ends)), function(i) {
+      col <- series_cols[slots[[ends$country[i]]]]
+      list(text = paste0("<b>", ends$country[i], "</b>"), font = list(size = 12, color = ink),
+           # x, y = the end of the line; ax, ay = where the label sits, to the right of the chart
+           x = ends$year[i], y = ends$value[i], xref = "x", yref = "y",
+           ax = 2023.75, ay = ends$label_y[i], axref = "x", ayref = "y", xanchor = "left",
+           # the connector is thin and grey, so it can't be mistaken for data
+           showarrow = TRUE, arrowhead = 0, arrowwidth = 1, arrowcolor = "#999999", standoff = 6,
+           bgcolor = "white", bordercolor = col, borderwidth = 2, borderpad = 3)
+    })
+
     p %>% plotly_base(xaxis = axis_style("", range = c(2009.5, 2023.5), dtick = 1),
-                      yaxis = axis_style(yy_label(v)),
-                      legend = list(orientation = "h", y = -0.12, x = 0, yanchor = "top"),
-                      hovermode = "closest", margin = list(l = 60, r = 10, t = 10, b = 30))
+                      yaxis = axis_style(yy_label(v), range = yr),
+                      showlegend = FALSE, annotations = labels,
+                      # the wide right margin leaves room for the country names
+                      hovermode = "closest", margin = list(l = 60, r = 140, t = 10, b = 30))
   })
 
   # countries with data in both years; A and B are the two values, change = B minus A
@@ -559,8 +583,10 @@ function(input, output, session) {
     req(input$yy_a, input$yy_b)
     v <- input$yy_var; a <- as.numeric(input$yy_a); b <- as.numeric(input$yy_b)
     validate(need(a != b, "Pick two different years."))
-    Y() %>% filter(year %in% c(a, b), !is.na(.data[[v]])) %>%
-      select(country, year, value = all_of(v)) %>%
+    d <- Y() %>% filter(year %in% c(a, b), !is.na(.data[[v]]))
+    # right after the measure changes, the old years may have no data: wait for the year menus to update
+    req(all(c(a, b) %in% d$year))
+    d %>% select(country, year, value = all_of(v)) %>%
       pivot_wider(names_from = year, values_from = value, names_prefix = "y") %>%
       rename(A = !!paste0("y", a), B = !!paste0("y", b)) %>%
       filter(!is.na(A), !is.na(B)) %>%
@@ -579,26 +605,51 @@ function(input, output, session) {
            tags$strong("Biggest fall: "), sprintf("%s (%+.2f).", dn$country, dn$change))
   })
 
-  # one row per country: hollow dot = year A, blue dot = year B
+  # one row per country: an arrow from year A (hollow dot) to year B (arrowhead)
   output$yy_dumbbell <- renderPlotly({
     d <- yy_pair(); v <- input$yy_var
     validate(need(input$yy_a != input$yy_b, "Pick two different years."),
              need(nrow(d) > 0, "No country has data in both of these years."))
-    d <- d %>% arrange(change) %>% mutate(country = factor(country, levels = country))
-    plot_ly(d) %>%
-      add_segments(x = ~A, xend = ~B, y = ~country, yend = ~country, showlegend = FALSE,
-                   line = list(color = "#c2c2c2", width = 2), hoverinfo = "skip") %>%
-      add_trace(x = ~A, y = ~country, type = "scatter", mode = "markers", name = input$yy_a,
-                marker = list(size = 11, color = "white", line = list(color = ink_2, width = 2)),
-                text = ~sprintf("<b>%s</b> %s: %s", country, input$yy_a, yy_fmt(A, v)), hoverinfo = "text") %>%
-      add_trace(x = ~B, y = ~country, type = "scatter", mode = "markers", name = input$yy_b,
-                marker = list(size = 11, color = col_main, line = list(color = "white", width = 2)),
-                text = ~sprintf("<b>%s</b> %s: %s<br>change: %+.2f", country, input$yy_b, yy_fmt(B, v), change),
-                hoverinfo = "text") %>%
-      plotly_base(xaxis = axis_style(yy_label(v)),
-                  yaxis = axis_style("", dtick = 1, tickfont = list(size = 11, color = ink_2)),
-                  legend = list(orientation = "h", y = 1.04, x = 0),
-                  margin = list(l = 10, r = 10, t = 30, b = 40))
+    d <- d %>% arrange(change)
+
+    # the three things a country can do: its legend text, colour and marker shape
+    # (a triangle is centred on the value, so its point runs slightly ahead of it)
+    moves <- list(
+      list(rows = d %>% filter(change > 0),  name = "went up",   col = col_main,    symbol = "triangle-right"),
+      list(rows = d %>% filter(change < 0),  name = "went down", col = col_compare, symbol = "triangle-left"),
+      list(rows = d %>% filter(change == 0), name = "no change", col = ink_2,       symbol = "circle"))
+    # leave out any direction that no country took
+    moves <- keep(moves, function(m) nrow(m$rows) > 0)
+
+    p <- plot_ly()
+    # the arrow shafts go first, so the dots and arrowheads are drawn on top
+    for (m in moves) {
+      p <- p %>% add_segments(data = m$rows, x = ~A, xend = ~B, y = ~country, yend = ~country, showlegend = FALSE,
+                              line = list(color = m$col, width = 2.5), hoverinfo = "skip")
+    }
+    # where each country started
+    p <- p %>% add_trace(data = d, x = ~A, y = ~country, type = "scatter", mode = "markers", name = input$yy_a,
+                         marker = list(size = 9, color = "white", line = list(color = ink_2, width = 2)),
+                         text = ~sprintf("<b>%s</b> %s: %s", country, input$yy_a, yy_fmt(A, v)), hoverinfo = "text")
+    # where each country ended up
+    for (m in moves) {
+      p <- p %>% add_trace(data = m$rows, x = ~B, y = ~country, type = "scatter", mode = "markers",
+                           name = paste0(input$yy_b, ", ", m$name),
+                           marker = list(size = 15, color = m$col, symbol = m$symbol,
+                                         line = list(color = "white", width = 1)),
+                           text = ~sprintf("<b>%s</b> %s: %s<br>change: %+.2f", country, input$yy_b, yy_fmt(B, v), change),
+                           hoverinfo = "text")
+    }
+    # a small white dot in the middle of each arrowhead marks the exact value
+    p <- p %>% add_trace(data = d, x = ~B, y = ~country, type = "scatter", mode = "markers", name = "exact value",
+                         marker = list(size = 3, color = "white"), showlegend = FALSE, hoverinfo = "skip")
+    p %>% plotly_base(xaxis = axis_style(yy_label(v)),
+                      # biggest fall at the bottom, biggest rise at the top
+                      yaxis = axis_style("", dtick = 1, tickfont = list(size = 11, color = ink_2),
+                                         categoryorder = "array", categoryarray = d$country),
+                      # clicking the legend does nothing, so an arrowhead can't vanish and leave its line behind
+                      legend = list(orientation = "h", y = 1.04, x = 0, itemclick = FALSE, itemdoubleclick = FALSE),
+                      margin = list(l = 10, r = 10, t = 30, b = 40))
   })
 
   # ================================================================ 4. Country Card
@@ -648,7 +699,8 @@ function(input, output, session) {
                   margin = list(l = 30, r = 10, t = 10, b = 30))
   })
 
-  # where the country falls on every factor, compared with all the others
+  # where the chosen countries fall on every factor (only they are drawn,
+  # but their positions are still worked out against every country with data)
   output$cc_strip <- renderPlotly({
     who <- c(input$cc_country, if (nzchar(input$cc_compare)) input$cc_compare)
     d <- P() %>% filter(period == input$cc_period) %>%
@@ -661,10 +713,8 @@ function(input, output, session) {
       mutate(short = factor(short, levels = rev(factors$short)),
              hover = sprintf("<b>%s</b><br>%s: %s<br>more than %.0f%% of countries", country, label, fmt_val(value, var), pct))
 
-    others <- d %>% filter(!country %in% who)
-    p <- plot_ly(others, x = ~pct, y = ~short, type = "scatter", mode = "markers", name = "Other countries",
-                 marker = list(size = 8, color = col_muted, opacity = 0.7),
-                 text = ~hover, hoverinfo = "text")
+    # one set of dots per chosen country
+    p <- plot_ly()
     for (i in seq_along(who)) {
       dd <- d %>% filter(country == who[i])
       if (nrow(dd) == 0) next
@@ -673,16 +723,21 @@ function(input, output, session) {
                                          line = list(color = "white", width = 2)),
                            text = ~hover, hoverinfo = "text")
     }
-    # factors this country has no data for, listed under the chart
-    missing <- setdiff(factors$short, d$short[d$country == input$cc_country])
+    # factors each chosen country has no data for, listed under the chart
+    no_data <- map(who, function(w) {
+      missing <- setdiff(factors$short, d$short[d$country == w])
+      if (length(missing)) paste0("No ", input$cc_period, " data for ", w, ": ", paste(missing, collapse = ", "))
+    }) %>% compact() %>% unlist()
     p %>% plotly_base(
       xaxis = axis_style("Percentile among countries (0 = least, 100 = most)", range = c(-4, 104)),
-      yaxis = axis_style("", categoryorder = "array", categoryarray = levels(d$short)),
-      legend = list(orientation = "h", y = 1.06, x = 0),
-      margin = list(l = 10, r = 10, t = 30, b = 50),
-      annotations = if (length(missing)) list(list(
-        text = paste0("No ", input$cc_period, " data for ", input$cc_country, ": ", paste(missing, collapse = ", ")),
-        x = 0, y = -0.16, xref = "paper", yref = "paper", showarrow = FALSE, xanchor = "left",
+      # the fixed range keeps a row for every factor, even one with no dots
+      yaxis = axis_style("", categoryorder = "array", categoryarray = levels(d$short),
+                         range = c(-0.5, nlevels(d$short) - 0.5)),
+      showlegend = TRUE, legend = list(orientation = "h", y = 1.06, x = 0),
+      margin = list(l = 10, r = 10, t = 30, b = 90),
+      annotations = if (length(no_data)) list(list(
+        text = paste(no_data, collapse = "<br>"), align = "left",
+        x = 0, y = 0, yshift = -48, yanchor = "top", xref = "paper", yref = "paper", showarrow = FALSE, xanchor = "left",
         font = list(size = 11, color = ink_2))) else list())
   })
 

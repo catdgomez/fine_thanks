@@ -172,7 +172,7 @@ page_navbar(
       plotlyOutput("yy_lines", height = "440px"),
       tags$small(class = "muted",
         "Dots are real values. A solid line joins back-to-back years; a dashed line crosses years with no data. ",
-        "Missing years are left blank, never filled in.")
+        "Missing years are left blank, never filled in. Thin grey lines only connect each name to the country's last value.")
     ),
     card(
       # two-year comparison: who rose and who fell
@@ -185,7 +185,7 @@ page_navbar(
         uiOutput("yy_summary")
       ),
       plotlyOutput("yy_dumbbell", height = "620px"),
-      tags$small(class = "muted", "Only countries with data in both years are shown, sorted by how much they changed.")
+      tags$small(class = "muted", "Each arrow runs from Year A to Year B; the white dot in the arrowhead marks the exact Year B value. Up means a higher number, which is not always better. Only countries with data in both years are shown, sorted by how much they changed.")
     )
   ),
 
@@ -206,7 +206,7 @@ page_navbar(
            plotlyOutput("cc_trend", height = "230px")),
       # right: where the country falls on every factor
       card(card_header("Where it ranks on each factor",
-                       tags$small(class = "muted", " (grey dots = every other country; further right = more of it)")),
+                       tags$small(class = "muted", " (ranked against every country with data; further right = more of it)")),
            plotlyOutput("cc_strip", height = "520px"))
     )
   ),

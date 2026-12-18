@@ -178,6 +178,27 @@ axis_style <- function(title = "", ...) {
        tickfont = list(color = ink_2), ...)
 }
 
+# ---- spread out the country labels on the Year by Year chart so they don't overlap
+# y = where each line ends, gap = smallest space allowed between labels, low/high = edges of the chart
+spread_labels <- function(y, gap, low, high) {
+  n <- length(y)
+  if (n < 2) return(y)
+  # work from the bottom label to the top one
+  ord <- order(y); pos <- y[ord]
+  # whenever two neighbours are too close, move each of them half of the way apart
+  for (pass in 1:200) for (i in seq_len(n - 1)) {
+    short <- gap - (pos[i + 1] - pos[i])
+    if (short > 0) { pos[i] <- pos[i] - short / 2; pos[i + 1] <- pos[i + 1] + short / 2 }
+  }
+  # keep them all inside the chart: first off the bottom edge, then off the top edge
+  pos[1] <- max(pos[1], low)
+  for (i in 2:n) pos[i] <- max(pos[i], pos[i - 1] + gap)
+  pos[n] <- min(pos[n], high)
+  for (i in (n - 1):1) pos[i] <- min(pos[i], pos[i + 1] - gap)
+  # put them back in the original order
+  pos[order(ord)]
+}
+
 # ---- On the Move animation, in JavaScript because it runs in the visitor's browser
 # It does three things:
 #   1. Play shows the periods in order, waits on the last one, then starts again, until Pause is pressed
