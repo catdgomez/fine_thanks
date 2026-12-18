@@ -339,14 +339,20 @@ function(input, output, session) {
   }, ignoreNULL = FALSE)
 
   # year choices show how many countries have data, so it's clear which years compare fairly
-  observeEvent(input$yy_var, {
+  # (recounted when the measure or the country filters change)
+  yy_last_var <- NULL
+  observeEvent(list(input$yy_var, excluded()), {
     v <- input$yy_var
+    same_var <- identical(v, yy_last_var)
+    yy_last_var <<- v
     counts <- Y() %>% filter(!is.na(.data[[v]])) %>% count(year)
     ch <- setNames(counts$year, sprintf("%d (%d countries)", counts$year, counts$n))
     good <- counts$year[counts$n >= 10]
     if (length(good) < 2) good <- counts$year
-    updateSelectInput(session, "yy_a", choices = ch, selected = min(good))
-    updateSelectInput(session, "yy_b", choices = ch, selected = max(good))
+    # a filter change keeps the years already picked; a new measure starts from its widest fair pair
+    pick <- function(cur, fallback) if (same_var && isTRUE(cur %in% counts$year)) cur else fallback
+    updateSelectInput(session, "yy_a", choices = ch, selected = pick(input$yy_a, min(good)))
+    updateSelectInput(session, "yy_b", choices = ch, selected = pick(input$yy_b, max(good)))
   })
 
   output$yy_title <- renderUI({
@@ -517,7 +523,7 @@ function(input, output, session) {
 
   # ================================================================ 5. Guess the Score
   game <- reactiveValues(order = sample(nrow(game_pool)), i = 1, locked = FALSE,
-                         total = 0, rounds = 0, errors = numeric(0))
+                         guess = NULL, total = 0, rounds = 0, errors = numeric(0))
   mystery <- reactive(G()[game$order[game$i], ])
 
   # the switch changes the pool of mystery countries, so deal a fresh shuffle (score is kept)
@@ -545,6 +551,7 @@ function(input, output, session) {
     if (game$locked) return()
     err <- abs(input$guess - mystery()$life_satisfaction)
     game$locked <- TRUE
+    game$guess  <- input$guess   # remembered, so moving the slider afterwards can't change the result
     game$rounds <- game$rounds + 1
     game$errors <- c(game$errors, err)
     game$total  <- game$total + max(0, round(100 - 40 * err))
@@ -564,7 +571,7 @@ function(input, output, session) {
     div(class = "alert alert-light reveal", role = "status",
         tags$strong(verdict), sprintf(" It was %s (%s), scoring ", m$country, m$period),
         tags$strong(sprintf("%.1f", m$life_satisfaction)),
-        sprintf(" out of 10. You guessed %.1f, so you were %.1f off: +%d points.", input$guess, err, pts))
+        sprintf(" out of 10. You guessed %.1f, so you were %.1f off: +%d points.", game$guess, err, pts))
   })
 
   output$game_score <- renderUI({
