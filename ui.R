@@ -23,6 +23,29 @@ page_navbar(
     .card { border-radius: 14px; }
     h6 { font-weight: 700; margin-top: 1rem; }
     .theme-dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; }
+    .map-tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .5rem 1rem; }
+    .map-tools .shiny-input-container { margin-bottom: 0; }
+    .map-buttons { display: flex; gap: .4rem; }
+    /* the map fills its card, and the controls float on top of it */
+    .map-window { position: relative; }
+    .map-overlay { position: absolute; top: 16px; left: 16px; right: 110px; z-index: 5; pointer-events: none; }
+    /* only the controls catch the mouse, so the map can still be dragged in the gaps between them */
+    .map-tools > * { pointer-events: auto; }
+    /* white backing, so the controls and text stay readable over dark countries */
+    .map-buttons .btn:not(:hover) { background: #fff; }
+    #map_find-label, .map-note { background: rgba(255,255,255,.88); box-shadow: 0 0 0 4px rgba(255,255,255,.88); border-radius: 2px; }
+    .map-note { display: inline-block; margin-top: 16px; }
+  ")),
+  # zooms the map in or out from wherever it is now (never smaller than the whole world)
+  # the whole world's zoom depends on the window's shape; it's the share of 360 degrees the window covers
+  tags$script(HTML("
+    function mapZoom(times) {
+      var map = document.getElementById('map');
+      if (!map || !map._fullLayout || !map._fullLayout.geo) return;
+      var geo = map._fullLayout.geo, now = geo.projection.scale;
+      var wholeWorld = (geo.lonaxis.range[1] - geo.lonaxis.range[0]) / 360;
+      Plotly.relayout(map, {'geo.projection.scale': Math.min(150, Math.max(wholeWorld, now * times))});
+    }
   "))), uiOutput("drop_banner")),
 
   # ---------------------------------------------------------------- 1. Scoreboard
@@ -37,13 +60,33 @@ page_navbar(
     radioButtons("sb_period", NULL, choices = periods, selected = latest_period, inline = TRUE),
     layout_columns(
       col_widths = c(8, 4),
-      # left: the map
+      # left: the map (always the whole world, with Europe in the middle)
       card(card_header("Life satisfaction on the map",
                        tags$small(class = "muted", " (click a country to see its card)")),
-           radioButtons("map_view", NULL, choices = c("Europe", "World"), selected = "Europe", inline = TRUE),
-           plotlyOutput("map", height = "520px")),
+           card_body(
+             padding = 0,
+             div(class = "map-window",
+                 # the map itself, filling the whole card
+                 plotlyOutput("map", height = "700px"),
+                 # everything in here floats on top of the map
+                 div(class = "map-overlay",
+                     div(class = "map-tools",
+                         # search box: picking a country zooms the map to it
+                         selectizeInput("map_find", "Find a country on the map:",
+                                        choices = c("Type to search..." = "", map_choices), width = "300px",
+                                        options = list(placeholder = "Type to search...", allowEmptyOption = TRUE)),
+                         # zoom buttons: the first two run mapZoom(), defined at the top of this file
+                         div(class = "map-buttons",
+                             tags$button(type = "button", class = "btn btn-outline-secondary", onclick = "mapZoom(1.6)",
+                                         `aria-label` = "Zoom in", title = "Zoom in", icon("plus")),
+                             tags$button(type = "button", class = "btn btn-outline-secondary", onclick = "mapZoom(1 / 1.6)",
+                                         `aria-label` = "Zoom out", title = "Zoom out", icon("minus")),
+                             actionButton("map_reset", "Whole world", class = "btn-outline-secondary"))),
+                     # says what was found, including when a country has no score
+                     uiOutput("map_note")))),
+           card_footer(tags$small(class = "muted", "You can also scroll to zoom and drag to move the map."))),
       # right: every country in order
-      card(card_header("The ranking"), plotlyOutput("rank", height = "520px"))
+      card(card_header("The ranking"), plotlyOutput("rank", height = "700px"))
     )
   ),
 

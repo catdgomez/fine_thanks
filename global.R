@@ -42,6 +42,37 @@ score_years <- yearly %>%
 period <- period %>%
   left_join(score_years %>% select(iso3, period, score_basis), by = c("iso3", "period"))
 
+# ---- finding a country on the Scoreboard map
+# one row per country in the world: where its middle is and how far to zoom in (built by prep_map.R)
+country_centers <- read_csv("data/country_centers.csv", show_col_types = FALSE, na = "")
+
+# search choices: people see the name, the app gets the 3-letter code
+map_choices <- setNames(country_centers$iso3, country_centers$label)
+
+# where the map should point: at one country, or at the whole world if no country is given
+# width and height are the size of the map window on the visitor's screen, in pixels
+map_view <- function(iso = "", width = 950, height = 700) {
+  # Plotly only draws inside a box of longitudes and latitudes, so give that box the window's shape.
+  # (A whole Robinson world map is 1.97 times as wide as it is tall.)
+  shape    <- width / height
+  lon_span <- min(360, 360 * shape / 1.97)
+  lat_span <- min(180, 180 * 1.97 / shape)
+  # this zoom makes the whole world exactly as wide as the window
+  world_zoom <- lon_span / 360
+
+  found <- country_centers %>% filter(iso3 == iso)
+  if (nrow(found) == 0) {
+    # whole world, laid out the way European maps show it: Europe and Africa in the middle.
+    # Centring on 11 degrees east puts the map's edges in the Bering Strait, so Russia isn't split.
+    lon <- 11; lat <- 12; zoom <- world_zoom
+  } else {
+    # one country; 1.6 makes it larger, to suit the tall window
+    lon <- found$lon; lat <- found$lat; zoom <- found$zoom * world_zoom * 1.6
+  }
+  list(lon = lon, lat = lat, zoom = zoom,
+       lon_range = lon + c(-1, 1) * lon_span / 2, lat_range = c(-1, 1) * lat_span / 2)
+}
+
 # ---- colours (validated reference palette: categorical slots 1-4, blue sequential ramp)
 theme_cols <- c(Connection = "#257de0", Health = "#f47230", Education = "#00b894", Safety = "#f2a600")
 # categorical slots in validated order, for the Year by Year country lines (max 8 countries)

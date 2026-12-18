@@ -10,7 +10,7 @@ A Shiny app exploring life satisfaction (rated 0-10) across ~50 countries, and w
 
 | Tab | What it does |
 |---|---|
-| **Scoreboard** | World map and ranking of life satisfaction by period. Click a country to open its card. |
+| **Scoreboard** | World map and ranking of life satisfaction by period. Search for a country to zoom to it. Click a country to open its card. |
 | **The Why** | How strongly each factor correlates with life satisfaction (with 95% CIs). Click a factor to see the countries behind it. |
 | **On the Move** | Animated bubble chart of countries moving between 2010-14, 2015-19 and 2020-23. Follow one country. |
 | **Year by Year** | Line chart of any measure for up to 8 countries, year by year. Missing years stay blank (dashed lines bridge them). Plus a head-to-head of two years showing who rose or fell. |
@@ -24,6 +24,9 @@ A Shiny app exploring life satisfaction (rated 0-10) across ~50 countries, and w
 # rebuild data/ from the raw OECD files (only needed if those change)
 # looks in raw_data/, or in the folder set as OECD_RAW_DATA in .Renviron
 source("prep_data.R")
+
+# rebuild the country positions used by the map search (downloads shapes from Natural Earth, public domain)
+source("prep_map.R")
 
 shiny::runApp()
 ```

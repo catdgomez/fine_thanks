@@ -76,9 +76,21 @@ function(input, output, session) {
               p(class = "muted", "with a life-satisfaction score this period"))
   })
 
+  # where the map should point, worked out for the size of the map window on this visitor's screen
+  view_for <- function(iso) {
+    w <- session$clientData$output_map_width; h <- session$clientData$output_map_height
+    # if the size isn't known yet, use map_view()'s usual size
+    if (!isTRUE(w > 0) || !isTRUE(h > 0)) return(map_view(iso))
+    map_view(iso, w, h)
+  }
+
   # the map: darker blue means more satisfied
   output$map <- renderPlotly({
     d <- sb_data()
+    # start from the searched country, if there is one, so changing the period keeps it in view
+    # (isolate: a new search moves the existing map, below, instead of redrawing it)
+    found <- isolate(input$map_find) %||% ""
+    view  <- view_for(found)
     plot_geo(d, source = "map") %>%
       add_trace(type = "choropleth", locations = ~iso3, z = ~life_satisfaction, key = ~country,
                 colorscale = list(c(0, seq_blues[1]), c(.25, seq_blues[2]), c(.5, seq_blues[3]),
@@ -87,24 +99,60 @@ function(input, output, session) {
                 marker = list(line = list(color = "white", width = 0.5)),
                 text = ~sprintf("<b>%s</b><br>%.1f out of 10<br>(%s)", country, life_satisfaction, score_basis),
                 hoverinfo = "text",
-                colorbar = list(title = list(text = "Score<br>out of 10"), thickness = 12, len = 0.6)) %>%
-      layout(geo = c(
-               if (identical(input$map_view, "World"))
-                 # whole world, centred on Europe
-                 list(projection = list(type = "natural earth", rotation = list(lon = 15)),
-                      center = list(lon = 15), lataxis = list(range = c(-58, 85)))
-               else
-                 # Europe close up, drawn the way Europe is usually shown
-                 # (framed by hand: plotly's built-in "europe" scope crops out Türkiye and Israel)
-                 list(projection = list(type = "conic conformal", rotation = list(lon = 15),
-                                        parallels = c(35, 65)),
-                      center = list(lon = 15, lat = 52),
-                      lonaxis = list(range = c(-25, 46)), lataxis = list(range = c(30, 71))),
-               list(showframe = FALSE, showcoastlines = FALSE, showland = TRUE, landcolor = "#efefef",
-                    showcountries = TRUE, countrycolor = "white", bgcolor = "rgba(0,0,0,0)")),
+                # the colour key sits on top of the map, in its top right corner
+                colorbar = list(title = list(text = "Score<br>out of 10"), thickness = 12,
+                                lenmode = "pixels", len = 310, x = 0.99, xanchor = "right",
+                                y = 0.98, yanchor = "top", bgcolor = "rgba(255,255,255,0.88)")) %>%
+      # dark outline around the searched country (see-through, so its colour still shows)
+      add_trace(type = "choropleth", locations = list(found), z = list(1), inherit = FALSE,
+                colorscale = list(c(0, "rgba(0,0,0,0)"), c(1, "rgba(0,0,0,0)")), showscale = FALSE,
+                marker = list(line = list(color = ink, width = 2.5)), hoverinfo = "skip") %>%
+      # "robinson" is a rounded world-map style common in atlases.
+      # map_view() in global.R decides where the map points.
+      layout(geo = list(
+               projection = list(type = "robinson", rotation = list(lon = view$lon), scale = view$zoom),
+               center = list(lon = view$lon, lat = view$lat),
+               # these ranges give the drawing area the same shape as the window, so the map fills it
+               lonaxis = list(range = view$lon_range), lataxis = list(range = view$lat_range),
+               # detailed country shapes, so borders look right when zoomed in
+               resolution = 50,
+               # plain grey land with white borders, so the scored countries stand out
+               showframe = FALSE, showcoastlines = FALSE, showland = TRUE, landcolor = "#efefef",
+               showcountries = TRUE, countrycolor = "white", bgcolor = "rgba(0,0,0,0)"),
              margin = list(l = 0, r = 0, t = 0, b = 0)) %>%
       plotly_base() %>%
       event_register("plotly_click")
+  })
+
+  # move the map to a country (or back to the whole world) and outline it, without redrawing everything
+  point_map_at <- function(iso) {
+    view <- view_for(iso)
+    plotlyProxy("map", session) %>%
+      # trace 1 is the outline (plotly counts from 0, and trace 0 is the coloured countries)
+      plotlyProxyInvoke("restyle", list(locations = list(list(iso))), list(1)) %>%
+      plotlyProxyInvoke("relayout", list(
+        geo.projection.rotation.lon = view$lon, geo.projection.scale = view$zoom,
+        geo.center.lon = view$lon, geo.center.lat = view$lat,
+        geo.lonaxis.range = view$lon_range, geo.lataxis.range = view$lat_range))
+  }
+  # searching for a country zooms to it; clearing the search shows the whole world
+  observeEvent(input$map_find, point_map_at(input$map_find), ignoreInit = TRUE)
+  # the "Whole world" button clears the search and zooms back out
+  observeEvent(input$map_reset, {
+    updateSelectizeInput(session, "map_find", selected = "")
+    point_map_at("")
+  })
+
+  # one line about the searched country: its score, or why it has none
+  output$map_note <- renderUI({
+    iso <- input$map_find %||% ""
+    if (!nzchar(iso)) return(NULL)
+    name <- country_centers$country[country_centers$iso3 == iso]
+    me   <- sb_data() %>% filter(iso3 == iso)
+    div(class = "map-note", role = "status", tags$strong(name, .noWS = "after"),
+        if (nrow(me)) sprintf(": %.1f out of 10 (%s)", me$life_satisfaction, me$score_basis)
+        else if (iso %in% excluded()) ": left out by the switches on The Why tab"
+        else sprintf(": no life-satisfaction score for %s", input$sb_period))
   })
 
   # the ranking: one dot per country, most satisfied at the top
