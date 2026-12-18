@@ -26,6 +26,8 @@ page_navbar(
     .map-tools { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .5rem 1rem; }
     .map-tools .shiny-input-container { margin-bottom: 0; }
     .map-buttons { display: flex; gap: .4rem; }
+    /* On the Move: a solid dot on the time period line, the same blue as the country being followed */
+    #move_plot .slider-grip-rect { fill: #257de0 !important; stroke: #257de0 !important; stroke-width: 4px !important; }
     /* the map fills its card, and the controls float on top of it */
     .map-window { position: relative; }
     .map-overlay { position: absolute; top: 16px; left: 16px; right: 110px; z-index: 5; pointer-events: none; }
@@ -138,8 +140,11 @@ page_navbar(
         # pick the measure along the bottom, and a country to follow
         selectInput("move_x", "Across the bottom:", choices = factor_choices,
                     selected = "health_good_15plus", width = "100%"),
-        selectInput("move_highlight", "Follow a country:", choices = c("None", countries_ls),
-                    selected = "None", width = "100%")
+        # server.R narrows this list to countries with data for the chosen measure
+        div(selectInput("move_highlight", "Follow a country:", choices = c("None", countries_ls),
+                        selected = "None", width = "100%"),
+            # explains why a country is missing from the list, or has just dropped off it
+            uiOutput("move_why"))
       ),
       uiOutput("move_note"),
       # the animated bubble chart

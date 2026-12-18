@@ -91,8 +91,8 @@ factors <- tribble(
   "social_support_pct",               "Have someone to count on (%)",           "Someone to count on",     "Connection", "%",
   "feeling_lonely_pct",               "Feel lonely most of the time (%)",       "Often lonely",            "Connection", "%",
   "satisfaction_relationships",       "Satisfaction with relationships (0-10)", "Happy with relationships","Connection", "/10",
-  "health_good_15plus",               "Good or very good health, 15+ (%)",      "Good health",             "Health",     "%",
-  "health_bad_15plus",                "Bad or very bad health, 15+ (%)",        "Bad health",              "Health",     "%",
+  "health_good_15plus",               "Good or very good health, ages 15 and over (%)",      "Good health",             "Health",     "%",
+  "health_bad_15plus",                "Bad or very bad health, ages 15 and over (%)",        "Bad health",              "Health",     "%",
   "edu_tertiary_25_64",               "University degree, ages 25-64 (%)",      "University degree",       "Education",  "%",
   "edu_below_upper_sec_25_64",        "No high-school diploma, ages 25-64 (%)", "No high-school diploma",  "Education",  "%",
   "safety_homicides_per100k",         "Homicides per 100k people",              "Homicides",               "Safety",     " per 100k",
@@ -177,6 +177,187 @@ axis_style <- function(title = "", ...) {
        gridcolor = grid_col, zeroline = FALSE, linecolor = "#c2c2c2",
        tickfont = list(color = ink_2), ...)
 }
+
+# ---- On the Move animation, in JavaScript because it runs in the visitor's browser
+# It does three things:
+#   1. Play shows the periods in order, waits on the last one, then starts again, until Pause is pressed
+#   2. a line follows the selected country's dot, stays while it travels, and fades during the pause at the end
+#      (the dot on the time period slider gets a matching line)
+#   3. if the measure or country changes while it's playing, the new chart carries on playing
+# opts (set in server.R) holds the country, its colour, the period names and all the timings, in milliseconds
+move_script <- r"(
+function(el, x, opts) {
+  // ---- clear up after the previous chart, so two animations never run at once
+  if (el._move) el._move.stop();
+  var wasPlaying = el._move ? el._move.playing : false;
+  var me = el._move = { playing: false, timer: null, drawing: null, resetting: false, fadeFrom: null };
+
+  // ---- a see-through layer on top of the chart, to draw the line on
+  var box = el.querySelector('.svg-container');
+  if (!box) return;
+  var old = box.querySelector('.move-trail');
+  if (old) old.remove();
+  var layer = document.createElement('canvas');
+  layer.className = 'move-trail';
+  layer.style.cssText = 'position:absolute;top:0;left:0;pointer-events:none;';
+  box.appendChild(layer);
+  var pen = layer.getContext('2d');
+
+  // match the layer to the chart's size, and keep it sharp on high-resolution screens
+  function fitLayer() {
+    var w = box.clientWidth, h = box.clientHeight, sharp = window.devicePixelRatio || 1;
+    if (layer._w !== w || layer._h !== h) {
+      layer._w = w; layer._h = h;
+      layer.width = w * sharp; layer.height = h * sharp;
+      layer.style.width = w + 'px'; layer.style.height = h + 'px';
+    }
+    pen.setTransform(sharp, 0, 0, sharp, 0, 0);
+  }
+
+  // the middle of something on the chart, measured from the chart's top left corner
+  function middleOf(thing) {
+    var d = thing.getBoundingClientRect(), b = box.getBoundingClientRect();
+    return { x: d.left + d.width / 2 - b.left, y: d.top + d.height / 2 - b.top };
+  }
+  // where the followed country's dot is right now (null if it isn't on the chart)
+  function findDot() {
+    if (!opts.follow) return null;
+    var dots = el.querySelectorAll('.scatterlayer .point');
+    for (var i = 0; i < dots.length; i++) {
+      if (dots[i].__data__ && dots[i].__data__.id === opts.follow) return middleOf(dots[i]);
+    }
+    return null;
+  }
+  // where the dot on the time period slider is right now
+  function findSliderDot() {
+    var dot = el.querySelector('.slider-grip-rect');
+    return dot ? middleOf(dot) : null;
+  }
+
+  // the two lines, drawn the same way: one behind the country's dot, one behind the slider's dot
+  // (path = the places the dot has been, gap = the dot was missing for a while)
+  var lines = [{ find: findDot, path: [], gap: false }, { find: findSliderDot, path: [], gap: false }];
+  function emptyLines() { lines.forEach(function(line) { line.path.length = 0; }); }
+
+  // ---- draw one line; strength goes from 1 (solid) to 0 (gone)
+  function drawLine(line, strength) {
+    var dot = line.find(), path = line.path;
+    if (!dot) {
+      // no data for this period: leave a gap in the line
+      line.gap = true;
+    } else {
+      // remember where the dot has been, if it has moved
+      var last = path[path.length - 1];
+      if (!last || line.gap || Math.hypot(dot.x - last.x, dot.y - last.y) > 0.5)
+        path.push({ x: dot.x, y: dot.y, newStart: !last || line.gap });
+      line.gap = false;
+    }
+    pen.globalAlpha = 0.6 * strength;
+    pen.strokeStyle = opts.colour;
+    pen.lineWidth = 4;
+    pen.lineJoin = 'round';
+    pen.beginPath();
+    path.forEach(function(p) { if (p.newStart) pen.moveTo(p.x, p.y); else pen.lineTo(p.x, p.y); });
+    pen.stroke();
+    pen.globalAlpha = 1;
+    // rub out the part that would cover the dot itself
+    if (dot) {
+      pen.globalCompositeOperation = 'destination-out';
+      pen.beginPath(); pen.arc(dot.x, dot.y, 13, 0, 2 * Math.PI); pen.fill();
+      pen.globalCompositeOperation = 'source-over';
+    }
+  }
+
+  // ---- redraw both lines, over and over, while the dots move and while the lines fade
+  function drawTrail() {
+    var now = performance.now();
+    fitLayer();
+    pen.clearRect(0, 0, layer._w, layer._h);
+    // full strength until the fade starts, then down to nothing
+    var strength = me.fadeFrom === null ? 1 : Math.min(1, 1 - (now - me.fadeFrom) / opts.fade);
+    if (me.resetting || strength <= 0) emptyLines();   // going back to the start, or finished fading
+    else lines.forEach(function(line) { drawLine(line, strength); });
+    // stop once nothing is moving or fading (the lines stay on screen if it was paused partway)
+    me.drawing = (me.playing || now < me.drawUntil) ? requestAnimationFrame(drawTrail) : null;
+  }
+  // the lines are drawn at fixed spots on the screen, so remove them if the window changes size
+  function wipeTrail() { emptyLines(); pen.clearRect(0, 0, layer._w || 0, layer._h || 0); }
+  window.addEventListener('resize', wipeTrail);
+  // i is the period the dot is heading for: the line fades only after it arrives at the last one
+  function startTrail(i) {
+    me.fadeFrom = i === opts.periods.length - 1 ? performance.now() + opts.move : null;
+    me.drawUntil = performance.now() + opts.move + opts.fade + 200;
+    if (!me.drawing) me.drawing = requestAnimationFrame(drawTrail);
+  }
+
+  // how long the slider's dot takes to move, so it keeps pace with the countries
+  function sliderSpeed(ms) {
+    // Plotly reads this from the settings attached to the slider on the page
+    var slider = el.querySelector('.slider-group');
+    if (slider && slider.__data__) slider.__data__.transition = { duration: ms, easing: 'cubic-in-out' };
+  }
+
+  // ---- show one period; 'jump' goes straight there instead of gliding
+  function show(i, jump) {
+    // no lines from the moment of the reset until the dots set off again
+    me.resetting = jump;
+    me.at = i;
+    sliderSpeed(jump ? 0 : opts.move);
+    startTrail(i);
+    Plotly.animate(el, [opts.periods[i]], {
+      mode: 'immediate',
+      frame: { duration: jump ? 0 : opts.move, redraw: false },
+      transition: { duration: jump ? 0 : opts.move, easing: 'cubic-in-out' }
+    });
+  }
+
+  // ---- play: glide from period to period, wait on the last one, then start again
+  function next() {
+    if (!me.playing) return;
+    // don't run while another tab of the app is open; look again shortly
+    if (el.offsetParent === null) { me.timer = setTimeout(next, 500); return; }
+    var lastOne = opts.periods.length - 1;
+    if (me.at >= lastOne) {
+      show(0, true);
+      me.timer = setTimeout(next, opts.wait);
+    } else {
+      show(me.at + 1, false);
+      me.timer = setTimeout(next, opts.move + (me.at === lastOne ? opts.lastWait : opts.wait));
+    }
+  }
+  me.play  = function() { if (!me.playing && opts.periods.length > 1) { me.playing = true; next(); } };
+  me.pause = function() { me.playing = false; clearTimeout(me.timer); };
+  // stop everything: used when the chart is replaced
+  me.stop  = function() { clearTimeout(me.timer); if (me.drawing) cancelAnimationFrame(me.drawing);
+    window.removeEventListener('resize', wipeTrail); me.stopped = true; };
+  me.at = 0;
+
+  // ---- connect the buttons and the slider
+  // (each chart adds its own listeners, and replaced charts ignore theirs)
+  el.on('plotly_buttonclicked', function(e) {
+    if (me.stopped) return;
+    if (e.button.label === 'Play') me.play(); else me.pause();
+  });
+  // moving the slider by hand pauses, so the animation doesn't fight the visitor
+  el.on('plotly_sliderstart', function() { if (!me.stopped) me.pause(); });
+  el.on('plotly_sliderchange', function(e) {
+    if (me.stopped || me.playing) return;
+    me.at = Math.max(0, opts.periods.indexOf(e.step.label));
+    // moving by hand starts fresh lines from where the dots are now
+    emptyLines();
+    me.resetting = false;
+    startTrail(me.at);
+  });
+
+  // swap Plotly's own Play button for a Play and Pause pair; 'skip' means the code above does the work
+  if (!el.layout.updatemenus || !el.layout.updatemenus.length) return;
+  Plotly.relayout(el, {
+    'updatemenus[0].buttons': [{ label: 'Play', method: 'skip' }, { label: 'Pause', method: 'skip' }],
+    'updatemenus[0].direction': 'down',
+    'updatemenus[0].showactive': false
+  }).then(function() { if (wasPlaying && !me.stopped) me.play(); });
+}
+)"
 
 # ---- overall look of the app: colours and font
 app_theme <- bs_theme(

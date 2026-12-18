@@ -41,7 +41,6 @@ function(input, output, session) {
     pick <- function(cur, choices, fallback) if (isTRUE(cur %in% choices)) cur else fallback
     updateSelectInput(session, "cc_country", choices = ls_ctry, selected = pick(input$cc_country, ls_ctry, "Denmark"))
     updateSelectInput(session, "cc_compare", choices = c("Nobody" = "", ls_ctry), selected = pick(input$cc_compare, ls_ctry, ""))
-    updateSelectInput(session, "move_highlight", choices = c("None", ls_ctry), selected = pick(input$move_highlight, ls_ctry, "None"))
     updateSelectizeInput(session, "why_find", choices = c("Type to search..." = "", ls_ctry),
                          selected = pick(input$why_find, ls_ctry, ""))
     updateSelectizeInput(session, "yy_countries", choices = all_ctry,
@@ -358,6 +357,69 @@ function(input, output, session) {
   })
 
   # ================================================================ 3. On the Move
+  # "Follow a country" lists only countries that appear in the chart: those with both life satisfaction
+  # and the chosen measure in at least one period (updated when the measure or the filters change)
+  move_countries <- reactive({
+    v <- req(input$move_x)
+    P() %>% filter(!is.na(life_satisfaction), !is.na(.data[[v]])) %>%
+      distinct(country) %>% pull() %>% sort()
+  })
+  # the followed country that just dropped off the list, if any, so we can explain what happened to it
+  move_dropped <- reactiveVal(NULL)
+
+  observeEvent(list(input$move_x, excluded()), {
+    has_data <- move_countries()
+    cur <- input$move_highlight %||% "None"
+    if (cur != "None" && !cur %in% has_data) {
+      # the followed country has just lost its place: remember its name
+      move_dropped(cur)
+    } else if (isTRUE(move_dropped() %in% has_data)) {
+      # it's back on the list, so there's nothing left to explain
+      move_dropped(NULL)
+    }
+    # keep following the same country if it's still in the list
+    updateSelectInput(session, "move_highlight", choices = c("None", has_data),
+                      selected = if (cur %in% has_data) cur else "None")
+  })
+  # picking another country clears the message about the old one
+  observeEvent(input$move_highlight, if (input$move_highlight %in% move_countries()) move_dropped(NULL))
+
+  # explanation under the dropdown: why a country isn't listed, or why it has just gone
+  output$move_why <- renderUI({
+    listed  <- move_countries()
+    measure <- label_of(input$move_x)
+    everyone <- sort(unique(yearly$country))
+    # sort the missing countries by reason
+    switched_off <- intersect(everyone, excluded_names())
+    no_score     <- setdiff(everyone, c(countries_ls, switched_off))
+    no_measure   <- setdiff(countries_ls, c(listed, switched_off))
+
+    # message about the country that was being followed
+    gone <- move_dropped()
+    gone_note <- if (!is.null(gone)) div(
+      class = "alert alert-warning py-2 px-3 mb-2", role = "status",
+      tags$strong(gone), " is no longer listed because ",
+      if (gone %in% switched_off) "it's left out by the switches on The Why tab."
+      else tagList("it has no data for ", tags$strong(measure), " in a period when it also has a life-satisfaction score."))
+
+    # one bullet per reason, skipping reasons that don't apply to any country
+    reason <- function(why, who) if (length(who))
+      tags$li(tags$strong(why, .noWS = "after"), ": ", paste(who, collapse = ", "))
+
+    tagList(
+      gone_note,
+      tags$small(class = "muted", "Only countries with both this measure and a life-satisfaction score in the same period are listed."),
+      tags$details(
+        class = "small",
+        tags$summary("Why isn't my country listed?"),
+        tags$ul(class = "mb-1",
+          reason(paste0("No data for \"", measure, "\" alongside a life-satisfaction score"), no_measure),
+          reason("No life-satisfaction score in any period", no_score),
+          reason("Left out by the switches on The Why tab", switched_off)),
+        "Any other country isn't in the OECD data this app uses.")
+    )
+  })
+
   # animated bubble chart: one frame per period
   output$move_plot <- renderPlotly({
     v  <- input$move_x
@@ -379,12 +441,23 @@ function(input, output, session) {
                             country, period, label_of(v), fmt_val(x, v), life_satisfaction),
             hoverinfo = "text") %>%
       animation_opts(frame = 1400, transition = 900, redraw = FALSE, easing = "cubic-in-out") %>%
-      animation_slider(currentvalue = list(prefix = "Period: ", font = list(color = ink)), len = 0.9) %>%
+      # the left padding keeps the first label clear of the Play and Pause buttons
+      animation_slider(currentvalue = list(prefix = "Period: ", font = list(color = ink)), len = 0.9,
+                       pad = list(t = 40, l = 45)) %>%
       animation_button(label = "Play") %>%
       plotly_base(xaxis = axis_style(label_of(v), range = c(xr[1] - pad, xr[2] + pad)),
                   yaxis = axis_style("Life satisfaction (0-10)", range = c(4.3, 8.8)),
                   showlegend = FALSE,
-                  margin = list(l = 50, r = 30, t = 10, b = 50))
+                  margin = list(l = 50, r = 30, t = 10, b = 50)) %>%
+      # add the fading line, the repeat and the Pause button (move_script is in global.R)
+      htmlwidgets::onRender(move_script, data = list(
+        follow   = if (hl == "None") "" else hl,       # the country the line follows
+        colour   = col_main,
+        periods  = as.list(as.character(unique(d$period))),
+        move     = 900,                                # time to glide from one period to the next
+        wait     = 500,                                # pause on each period
+        lastWait = 3000,                               # pause on the last period before starting again
+        fade     = 2800))                              # the line fades during that last pause, and is gone just before it ends
   })
 
   # says which periods the followed country appears in
