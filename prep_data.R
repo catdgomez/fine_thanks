@@ -11,8 +11,11 @@ library(tidyverse)
 
 # folder holding the raw OECD files; set OECD_RAW_DATA in .Renviron if it isn't raw_data/
 raw <- Sys.getenv("OECD_RAW_DATA", "raw_data")
+# years to keep
 years <- 2010:2023
 
+# ---- education: share of adults aged 25-64 at each level
+# filter() keeps the totals for both sexes; recode() swaps OECD codes for readable names
 edu <- read_csv(file.path(raw, "educational_attainment.csv"), show_col_types = FALSE) %>%
   filter(AGE == "Y25T64", SEX == "_T", STATISTICAL_OPERATION == "OBS", !is.na(OBS_VALUE)) %>%
   transmute(iso3 = REF_AREA, country = `Reference area`, year = TIME_PERIOD,
@@ -22,6 +25,7 @@ edu <- read_csv(file.path(raw, "educational_attainment.csv"), show_col_types = F
                          ISCED11A_5T8 = "edu_tertiary_25_64"),
             value = OBS_VALUE)
 
+# ---- health: share of people aged 15+ who rate their health good, fair or bad
 phs <- read_csv(file.path(raw, "perceived_health_status.csv"), show_col_types = FALSE) %>%
   filter(AGE == "Y_GE15", SEX == "_T") %>%
   transmute(iso3 = REF_AREA, country = `Reference area`, year = TIME_PERIOD,
@@ -29,6 +33,7 @@ phs <- read_csv(file.path(raw, "perceived_health_status.csv"), show_col_types = 
                          F = "health_fair_15plus", B = "health_bad_15plus"),
             value = OBS_VALUE)
 
+# ---- safety: homicides, transport deaths and vehicle thefts, whole countries only (not regions)
 safety <- read_csv(file.path(raw, "safety_regions.csv"), show_col_types = FALSE) %>%
   filter(TERRITORIAL_LEVEL == "CTRY") %>%
   transmute(iso3 = REF_AREA, country = `Reference area`, year = TIME_PERIOD,
@@ -38,6 +43,7 @@ safety <- read_csv(file.path(raw, "safety_regions.csv"), show_col_types = FALSE)
                          VEH_THEFT = "safety_vehicle_theft_per100k"),
             value = OBS_VALUE)
 
+# ---- life satisfaction and social connection: totals for all ages, sexes and education levels
 social <- read_csv(file.path(raw, "social_connection_wellbeing.csv"), show_col_types = FALSE) %>%
   filter(AGE == "_T", SEX == "_T", EDUCATION_LEV == "_T") %>%
   transmute(iso3 = REF_AREA, country = `Reference area`, year = TIME_PERIOD,
@@ -52,20 +58,28 @@ social <- read_csv(file.path(raw, "social_connection_wellbeing.csv"), show_col_t
                          `7_4`      = "feeling_lonely_pct"),
             value = OBS_VALUE)
 
+# ---- stack all four sources: one row per country, year and measure
 long <- bind_rows(edu, phs, safety, social) %>%
+  # keep the chosen years and drop groups of countries
   filter(year %in% years, !iso3 %in% c("OECD", "EU25", "G20")) %>%
+  # shorten China's official name
   mutate(country = recode(country, "China (People’s Republic of)" = "China"))
 
+# safety check: stop if any country, year and measure appears more than once
 stopifnot(nrow(count(long, iso3, year, var) %>% filter(n > 1)) == 0)
 
+# ---- yearly table: one row per country per year, one column per measure
 yearly <- long %>%
   pivot_wider(names_from = var, values_from = value) %>%
   arrange(country, year)
 
+# ---- period table: one row per country per period
 period <- long %>%
+  # sort each year into its period
   mutate(period = cut(year, breaks = c(2009, 2014, 2019, 2023),
                       labels = c("2010-2014", "2015-2019", "2020-2023"))) %>%
   group_by(iso3, country, period, var) %>%
+  # average whatever years exist; every year counts equally
   summarise(value = mean(value), .groups = "drop") %>%
   pivot_wider(names_from = var, values_from = value) %>%
   arrange(country, period)
@@ -80,9 +94,11 @@ coverage <- long %>%
     TRUE                         ~ "Social connection")) %>%
   distinct(country, year, source)
 
+# ---- save the three files the app reads
 dir.create("data", showWarnings = FALSE)
 write_csv(yearly, "data/yearly.csv")
 write_csv(period, "data/period.csv")
 write_csv(coverage, "data/coverage.csv")
 
+# print the row counts as a quick check
 message("yearly: ", nrow(yearly), " rows | period: ", nrow(period), " rows | coverage: ", nrow(coverage), " rows")

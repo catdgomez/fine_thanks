@@ -1,3 +1,5 @@
+# The app's logic. input$... is what the user picked; output$... is what they see.
+# reactive() recalculates when something it uses changes; observeEvent() does something when an event happens.
 function(input, output, session) {
 
   # ================================================================ Country filters, app-wide
@@ -5,17 +7,22 @@ function(input, output, session) {
   # but every tab reads its data through these, so they apply everywhere. They can be combined.
   drop_on   <- reactive(isTRUE(input$why_drop))
   europe_on <- reactive(isTRUE(input$why_europe))
+  # codes of every country the switches are leaving out right now
   excluded  <- reactive(unique(c(character(0),
                                  if (drop_on()) outlier_iso,
                                  if (europe_on()) setdiff(iso_to_country$iso3, europe_iso))))
+  # the same countries, by name
   excluded_names <- reactive(iso_to_country$country[iso_to_country$iso3 %in% excluded()])
 
+  # filtered data for every tab: P = by period, Y = by year, COV = data coverage, G = game countries
   P   <- reactive(period    %>% filter(!iso3 %in% excluded()))
   Y   <- reactive(yearly    %>% filter(!iso3 %in% excluded()))
   COV <- reactive(coverage  %>% filter(!country %in% excluded_names()))
   G   <- reactive(game_pool %>% filter(!iso3 %in% excluded()))
+  # average of each clue, using only the countries still included
   clue_avg <- reactive(P() %>% summarise(across(all_of(clue_vars), ~ mean(.x, na.rm = TRUE))))
 
+  # yellow banner saying which filter is on (nothing shows when both are off)
   output$drop_banner <- renderUI({
     msgs <- c(if (europe_on()) "Only European countries are included",
               if (drop_on() && !europe_on()) "Colombia and Mexico are left out")
@@ -27,8 +34,10 @@ function(input, output, session) {
 
   # keep country pickers in step with the filters
   observeEvent(excluded(), {
+    # keep() removes left-out countries from a list
     keep <- function(x) setdiff(x, excluded_names())
     ls_ctry <- keep(countries_ls); all_ctry <- keep(sort(unique(yearly$country)))
+    # pick() keeps the current choice if it's still available, otherwise uses the fallback
     pick <- function(cur, choices, fallback) if (isTRUE(cur %in% choices)) cur else fallback
     updateSelectInput(session, "cc_country", choices = ls_ctry, selected = pick(input$cc_country, ls_ctry, "Denmark"))
     updateSelectInput(session, "cc_compare", choices = c("Nobody" = "", ls_ctry), selected = pick(input$cc_compare, ls_ctry, ""))
@@ -40,11 +49,13 @@ function(input, output, session) {
   }, ignoreInit = TRUE, ignoreNULL = FALSE)
 
   # ================================================================ 1. Scoreboard
+  # countries with a score in the chosen period, highest first
   sb_data <- reactive({
     P() %>% filter(period == input$sb_period, !is.na(life_satisfaction)) %>%
       arrange(desc(life_satisfaction))
   })
 
+  # the four headline boxes: average, highest, lowest, and number of countries
   output$vb_avg <- renderUI({
     d <- sb_data()
     value_box("Average score", sprintf("%.1f / 10", mean(d$life_satisfaction)),
@@ -65,6 +76,7 @@ function(input, output, session) {
               p(class = "muted", "with a life-satisfaction score this period"))
   })
 
+  # the map: darker blue means more satisfied
   output$map <- renderPlotly({
     d <- sb_data()
     plot_geo(d, source = "map") %>%
@@ -73,7 +85,7 @@ function(input, output, session) {
                                   c(.75, seq_blues[4]), c(1, seq_blues[5])),
                 zmin = 4.5, zmax = 8.5,
                 marker = list(line = list(color = "white", width = 0.5)),
-                text = ~sprintf("<b>%s</b><br>%.1f out of 10", country, life_satisfaction),
+                text = ~sprintf("<b>%s</b><br>%.1f out of 10<br>(%s)", country, life_satisfaction, score_basis),
                 hoverinfo = "text",
                 colorbar = list(title = list(text = "Score<br>out of 10"), thickness = 12, len = 0.6)) %>%
       layout(geo = c(
@@ -95,18 +107,21 @@ function(input, output, session) {
       event_register("plotly_click")
   })
 
+  # the ranking: one dot per country, most satisfied at the top
   output$rank <- renderPlotly({
     d <- sb_data() %>% mutate(country = fct_reorder(country, life_satisfaction))
     plot_ly(d, x = ~life_satisfaction, y = ~country, key = ~country, source = "rank",
             type = "scatter", mode = "markers",
             marker = list(size = 10, color = col_main, line = list(color = "white", width = 2)),
-            text = ~sprintf("<b>%s</b>: %.1f out of 10", country, life_satisfaction), hoverinfo = "text") %>%
+            text = ~sprintf("<b>%s</b>: %.1f out of 10<br>(%s)", country, life_satisfaction, score_basis),
+            hoverinfo = "text") %>%
       plotly_base(xaxis = axis_style("Life satisfaction (0-10)", range = c(4.3, 8.8)),
                   yaxis = axis_style("", tickfont = list(size = 11, color = ink_2), dtick = 1),
                   margin = list(l = 10, r = 10, t = 5, b = 40)) %>%
       event_register("plotly_click")
   })
 
+  # clicking a country on the map or ranking opens its Country Card for the same period
   go_to_country <- function(ev) {
     if (is.null(ev) || is.null(ev$key)) return()
     ctry <- unlist(ev$key)[1]
@@ -132,10 +147,12 @@ function(input, output, session) {
   why_data  <- reactive({
     if (isTRUE(input$why_drop)) why_all() %>% filter(!iso3 %in% outlier_iso) else why_all()
   })
+  # correlations: corrs follows the switches; corrs_all includes Colombia and Mexico; corrs_without never does
   corrs     <- reactive({ corr_table(why_data()) %>% filter(!is.na(r)) %>% arrange(r) })
   corrs_all <- reactive({ corr_table(why_all()) %>% filter(!is.na(r)) })
   corrs_without <- reactive({ corr_table(why_all() %>% filter(!iso3 %in% outlier_iso)) %>% filter(!is.na(r)) })
 
+  # chart of each factor's correlation with life satisfaction
   output$corr_plot <- renderPlotly({
     d <- corrs() %>% mutate(short = factor(short, levels = short))
     p <- plot_ly(source = "corr")
@@ -149,6 +166,7 @@ function(input, output, session) {
         marker = list(size = 12, color = "rgba(0,0,0,0)", line = list(color = ink_2, width = 2)),
         text = ~sprintf("<b>%s</b><br>With %s: r = %.2f", label, outlier_names, r), hoverinfo = "text")
     }
+    # one colour per theme; the line through each dot is its 95% confidence interval
     for (th in levels(factors$theme)) {
       dd <- d %>% filter(theme == th)
       if (nrow(dd) == 0) next
@@ -169,11 +187,13 @@ function(input, output, session) {
       event_register("plotly_click")
   })
 
+  # clicking a factor shows the countries behind it
   observeEvent(click("corr"), {
     v <- unlist(click("corr")$customdata)[1]
     if (!is.null(v)) updateSelectInput(session, "why_var", selected = v)
   })
 
+  # heading for the scatter chart, with the correlation
   output$why_title <- renderUI({
     r <- corrs() %>% filter(var == input$why_var)
     txt <- if (nrow(r)) sprintf(" (r = %.2f, %d data points)", r$r, r$n) else " (too little data)"
@@ -198,6 +218,7 @@ function(input, output, session) {
       tags$small(class = "muted", found, " has no data for ", tolower(label_of(v)), " and life satisfaction together.")
   })
 
+  # scatter chart: the chosen factor against life satisfaction
   output$why_scatter <- renderPlotly({
     v <- input$why_var
     d <- why_data() %>% filter(!is.na(life_satisfaction), !is.na(.data[[v]])) %>%
@@ -207,6 +228,7 @@ function(input, output, session) {
     hover_txt <- function(dd) sprintf("<b>%s</b><br>%s: %s<br>Life satisfaction: %.1f",
                                       dd$who, label_of(v), fmt_val(dd$x, v), dd$life_satisfaction)
 
+    # separate the searched country (hit) from everyone else (rest)
     found  <- input$why_find
     is_hit <- nzchar(found %||% "") & d$country == found
     rest   <- d[!is_hit, ]
@@ -217,6 +239,7 @@ function(input, output, session) {
                                opacity = if (nrow(hit)) 0.45 else 0.85,   # fade the rest while one is found
                                line = list(color = "white", width = 2)),
                  text = hover_txt(rest), hoverinfo = "text")
+    # dotted trend line, only when there are enough points
     if (nrow(d) >= 8) {
       fit <- lm(life_satisfaction ~ x, data = d)
       xs  <- seq(min(d$x), max(d$x), length.out = 50)
@@ -249,8 +272,10 @@ function(input, output, session) {
                       margin = list(l = 50, r = 10, t = 10, b = 50))
   })
 
+  # the summary in words under the charts
   output$why_takeaway <- renderUI({
     d <- corrs()
+    # the strongest factor in each theme
     top_by_theme <- d %>% group_by(theme) %>% slice_max(abs(r), n = 1) %>% ungroup() %>% arrange(desc(abs(r)))
     bullets <- map(seq_len(nrow(top_by_theme)), function(i) {
       t <- top_by_theme[i, ]
@@ -263,6 +288,7 @@ function(input, output, session) {
       inner_join(corrs_without() %>% select(var, r_without = r), by = "var") %>%
       mutate(shift = r_without - r_with) %>%
       filter(abs(shift) >= 0.1) %>% arrange(desc(abs(shift)))
+    # factors whose link changes direction without Colombia and Mexico
     flipped <- shifts %>% filter(sign(r_with) != sign(r_without))
     shift_note <- if (nrow(shifts)) tagList(
       tags$p(tags$strong(sprintf("What %s change:", outlier_names)),
@@ -284,6 +310,7 @@ function(input, output, session) {
   })
 
   # ================================================================ 3. On the Move
+  # animated bubble chart: one frame per period
   output$move_plot <- renderPlotly({
     v  <- input$move_x
     hl <- input$move_highlight
@@ -295,6 +322,7 @@ function(input, output, session) {
              col  = if_else(followed, col_main, col_muted),
              size = if_else(followed, 24, 15)) %>%
       arrange(period, followed)
+    # fix the axis range, with a little room at each end, so it doesn't jump between frames
     xr <- range(d$x); pad <- diff(xr) * 0.06
     plot_ly(d, x = ~x, y = ~life_satisfaction, frame = ~period, ids = ~country,
             type = "scatter", mode = "markers",
@@ -311,6 +339,7 @@ function(input, output, session) {
                   margin = list(l = 50, r = 30, t = 10, b = 50))
   })
 
+  # says which periods the followed country appears in
   output$move_note <- renderUI({
     hl <- input$move_highlight
     if (hl == "None") return(tags$small(class = "muted", "Pick a country to follow it in blue."))
@@ -324,6 +353,7 @@ function(input, output, session) {
   })
 
   # ================================================================ 3b. Year by Year
+  # label and number format for the chosen measure
   yy_label <- function(v) if (v == "life_satisfaction") "Life satisfaction (0-10)" else label_of(v)
   yy_fmt   <- function(x, v) if (v == "life_satisfaction") sprintf("%.2f / 10", x) else fmt_val(x, v)
 
@@ -342,7 +372,9 @@ function(input, output, session) {
   # (recounted when the measure or the country filters change)
   yy_last_var <- NULL
   observeEvent(list(input$yy_var, excluded()), {
-    v <- input$yy_var
+    # req() waits here until a measure has been chosen
+    v <- req(input$yy_var)
+    # remember the measure, so we can tell a new measure from a filter change
     same_var <- identical(v, yy_last_var)
     yy_last_var <<- v
     counts <- Y() %>% filter(!is.na(.data[[v]])) %>% count(year)
@@ -355,6 +387,7 @@ function(input, output, session) {
     updateSelectInput(session, "yy_b", choices = ch, selected = pick(input$yy_b, max(good)))
   })
 
+  # chart heading, naming any chosen country that has no data
   output$yy_title <- renderUI({
     v <- input$yy_var
     n_years <- Y() %>% filter(country %in% input$yy_countries, !is.na(.data[[v]])) %>%
@@ -365,6 +398,7 @@ function(input, output, session) {
                         paste(setdiff(input$yy_countries, n_years$country), collapse = ", "))))
   })
 
+  # the line chart
   output$yy_lines <- renderPlotly({
     req(length(input$yy_countries) > 0)
     v <- input$yy_var
@@ -399,6 +433,7 @@ function(input, output, session) {
                       hovermode = "closest", margin = list(l = 60, r = 10, t = 10, b = 30))
   })
 
+  # countries with data in both years; A and B are the two values, change = B minus A
   yy_pair <- reactive({
     req(input$yy_a, input$yy_b)
     v <- input$yy_var; a <- as.numeric(input$yy_a); b <- as.numeric(input$yy_b)
@@ -411,6 +446,7 @@ function(input, output, session) {
       mutate(change = B - A)
   })
 
+  # summary in words: how many rose, plus the biggest rise and fall
   output$yy_summary <- renderUI({
     d <- yy_pair(); v <- input$yy_var
     if (input$yy_a == input$yy_b) return(tags$p(class = "muted", "Pick two different years."))
@@ -422,6 +458,7 @@ function(input, output, session) {
            tags$strong("Biggest fall: "), sprintf("%s (%+.2f).", dn$country, dn$change))
   })
 
+  # one row per country: hollow dot = year A, blue dot = year B
   output$yy_dumbbell <- renderPlotly({
     d <- yy_pair(); v <- input$yy_var
     validate(need(input$yy_a != input$yy_b, "Pick two different years."),
@@ -444,6 +481,7 @@ function(input, output, session) {
   })
 
   # ================================================================ 4. Country Card
+  # the big score, its rank, the years behind it, and the comparison country
   output$cc_hero <- renderUI({
     d <- P() %>% filter(period == input$cc_period, !is.na(life_satisfaction)) %>%
       mutate(rank = min_rank(desc(life_satisfaction)))
@@ -452,13 +490,14 @@ function(input, output, session) {
       return(tagList(tags$h4(input$cc_country),
                      tags$p(class = "muted", "No life-satisfaction score for ", input$cc_period, ". Try another period.")))
     }
+    # comparison line, only when a second country is picked
     vs <- NULL
     if (nzchar(input$cc_compare)) {
       other <- d %>% filter(country == input$cc_compare)
       vs <- if (nrow(other)) {
         diff <- me$life_satisfaction - other$life_satisfaction
         tags$p(tags$span(class = "theme-dot", style = paste0("background:", col_compare)),
-               sprintf("%s: %.1f (#%d). ", input$cc_compare, other$life_satisfaction, other$rank),
+               sprintf("%s: %.1f (#%d; %s). ", input$cc_compare, other$life_satisfaction, other$rank, other$score_basis),
                if (abs(diff) < 0.05) "Dead heat!" else sprintf("%s is %.1f points %s.", input$cc_country, abs(diff),
                                                                if (diff > 0) "happier" else "less happy"))
       } else tags$p(class = "muted", input$cc_compare, " has no score for this period.")
@@ -467,10 +506,12 @@ function(input, output, session) {
       tags$h4(tags$span(class = "theme-dot", style = paste0("background:", col_main)), input$cc_country),
       div(class = "hero-num", sprintf("%.1f", me$life_satisfaction), tags$small("/ 10")),
       div(class = "hero-sub", sprintf("#%d of %d countries in %s", me$rank, nrow(d), input$cc_period)),
+      tags$small(class = "muted", sprintf("Score based on: %s", me$score_basis)),
       tags$br(), vs
     )
   })
 
+  # small line chart of the score over the years
   output$cc_trend <- renderPlotly({
     who <- c(input$cc_country, if (nzchar(input$cc_compare)) input$cc_compare)
     d <- Y() %>% filter(country %in% who, !is.na(life_satisfaction)) %>%
@@ -486,12 +527,14 @@ function(input, output, session) {
                   margin = list(l = 30, r = 10, t = 10, b = 30))
   })
 
+  # where the country falls on every factor, compared with all the others
   output$cc_strip <- renderPlotly({
     who <- c(input$cc_country, if (nzchar(input$cc_compare)) input$cc_compare)
     d <- P() %>% filter(period == input$cc_period) %>%
       select(country, all_of(factors$var)) %>%
       pivot_longer(-country, names_to = "var", values_to = "value") %>%
       filter(!is.na(value)) %>%
+      # turn each value into a percentile, so different units can share one axis
       group_by(var) %>% mutate(pct = 100 * percent_rank(value)) %>% ungroup() %>%
       left_join(factors, by = "var") %>%
       mutate(short = factor(short, levels = rev(factors$short)),
@@ -509,6 +552,7 @@ function(input, output, session) {
                                          line = list(color = "white", width = 2)),
                            text = ~hover, hoverinfo = "text")
     }
+    # factors this country has no data for, listed under the chart
     missing <- setdiff(factors$short, d$short[d$country == input$cc_country])
     p %>% plotly_base(
       xaxis = axis_style("Percentile among countries (0 = least, 100 = most)", range = c(-4, 104)),
@@ -522,8 +566,10 @@ function(input, output, session) {
   })
 
   # ================================================================ 5. Guess the Score
+  # what the game remembers: shuffled order, current round, locked or not, guess, and score so far
   game <- reactiveValues(order = sample(nrow(game_pool)), i = 1, locked = FALSE,
                          guess = NULL, total = 0, rounds = 0, errors = numeric(0))
+  # the current mystery country
   mystery <- reactive(G()[game$order[game$i], ])
 
   # the switch changes the pool of mystery countries, so deal a fresh shuffle (score is kept)
@@ -532,8 +578,10 @@ function(input, output, session) {
     updateSliderInput(session, "guess", value = 5)
   }, ignoreInit = TRUE, ignoreNULL = FALSE)
 
+  # round number
   output$game_header <- renderUI(tags$strong(sprintf("Mystery country #%d", game$rounds + !game$locked)))
 
+  # one box per clue, saying whether it's above or below average
   output$game_clues <- renderUI({
     m <- mystery()
     boxes <- map(clue_vars, function(v) {
@@ -547,6 +595,7 @@ function(input, output, session) {
     do.call(layout_columns, c(list(col_widths = c(4, 4, 4)), boxes))
   })
 
+  # lock in: measure how far off the guess is and add the points
   observeEvent(input$lock, {
     if (game$locked) return()
     err <- abs(input$guess - mystery()$life_satisfaction)
@@ -557,6 +606,7 @@ function(input, output, session) {
     game$total  <- game$total + max(0, round(100 - 40 * err))
   })
 
+  # next round: move to the next country, reshuffling after the last one
   observeEvent(input$next_round, {
     game$i <- game$i + 1
     if (game$i > length(game$order)) { game$order <- sample(nrow(G())); game$i <- 1 }
@@ -564,6 +614,7 @@ function(input, output, session) {
     updateSliderInput(session, "guess", value = 5)
   })
 
+  # the answer and points, shown only after locking in
   output$game_reveal <- renderUI({
     if (!game$locked) return(NULL)
     m <- mystery(); err <- tail(game$errors, 1); pts <- max(0, round(100 - 40 * err))
@@ -574,6 +625,7 @@ function(input, output, session) {
         sprintf(" out of 10. You guessed %.1f, so you were %.1f off: +%d points.", game$guess, err, pts))
   })
 
+  # running total and average miss
   output$game_score <- renderUI({
     if (game$rounds == 0) return(tags$p(class = "muted", "Make your first guess."))
     tagList(
@@ -585,8 +637,10 @@ function(input, output, session) {
   })
 
   # ================================================================ 6. About
+  # heatmap: blue = has data, grey = missing; countries with the most data at the top
   output$coverage_plot <- renderPlot({
     cov <- COV() %>% mutate(present = 1L) %>%
+      # add the missing combinations, so gaps show up as grey
       complete(country, year = 2010:2023, source, fill = list(present = 0L)) %>%
       group_by(country) %>% mutate(total = sum(present)) %>% ungroup() %>%
       mutate(country = fct_reorder(country, total),
@@ -603,6 +657,7 @@ function(input, output, session) {
             axis.text = element_text(color = ink_2))
   })
 
+  # searchable table, one row per country per period
   output$table <- renderDT({
     d <- P() %>% select(Country = country, Period = period, `Life satisfaction` = life_satisfaction,
                            all_of(setNames(factors$var, factors$label)))
