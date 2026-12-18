@@ -1,0 +1,108 @@
+library(shiny)
+library(bslib)
+library(tidyverse)
+library(plotly)
+library(DT)
+
+# Data is built by prep_data.R from the raw OECD files
+yearly   <- read_csv("data/yearly.csv", show_col_types = FALSE)
+period   <- read_csv("data/period.csv", show_col_types = FALSE)
+coverage <- read_csv("data/coverage.csv", show_col_types = FALSE)
+
+periods       <- c("2010-2014", "2015-2019", "2020-2023")
+latest_period <- "2020-2023"
+
+# ---- colours (validated reference palette: categorical slots 1-4, blue sequential ramp)
+theme_cols <- c(Connection = "#257de0", Health = "#f47230", Education = "#00b894", Safety = "#f2a600")
+# categorical slots in validated order, for the Year by Year country lines (max 8 countries)
+series_cols <- c("#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647")
+col_main      <- "#257de0"   # selected country
+col_compare   <- "#f47230"   # comparison country
+col_muted     <- "#c2c2c2"   # everyone else
+ink           <- "#191919"
+ink_2         <- "#666666"
+grid_col      <- "#e7e7e7"
+seq_blues     <- c("#cce3fd", "#84b9f3", "#338ced", "#1b64be", "#0e3d7e")
+
+# ---- the factors that might explain life satisfaction
+factors <- tribble(
+  ~var,                               ~label,                                   ~short,                    ~theme,       ~unit,
+  "social_support_pct",               "Have someone to count on (%)",           "Someone to count on",     "Connection", "%",
+  "feeling_lonely_pct",               "Feel lonely most of the time (%)",       "Often lonely",            "Connection", "%",
+  "satisfaction_relationships",       "Satisfaction with relationships (0-10)", "Happy with relationships","Connection", "/10",
+  "health_good_15plus",               "Good or very good health, 15+ (%)",      "Good health",             "Health",     "%",
+  "health_bad_15plus",                "Bad or very bad health, 15+ (%)",        "Bad health",              "Health",     "%",
+  "edu_tertiary_25_64",               "University degree, ages 25-64 (%)",      "University degree",       "Education",  "%",
+  "edu_below_upper_sec_25_64",        "No high-school diploma, ages 25-64 (%)", "No high-school diploma",  "Education",  "%",
+  "safety_homicides_per100k",         "Homicides per 100k people",              "Homicides",               "Safety",     " per 100k",
+  "safety_vehicle_theft_per100k",     "Vehicle thefts per 100k people",         "Vehicle thefts",          "Safety",     " per 100k",
+  "safety_transport_deaths_per100k",  "Transport deaths per 100k people",       "Transport deaths",        "Safety",     " per 100k"
+) %>% mutate(theme = factor(theme, levels = names(theme_cols)))
+
+factor_choices <- setNames(factors$var, factors$label)
+label_of <- function(v) factors$label[match(v, factors$var)]
+fmt_val  <- function(x, v) {
+  u <- factors$unit[match(v, factors$var)]
+  ifelse(is.na(x), "no data", paste0(sprintf("%.1f", x), u))
+}
+
+# Colombia and Mexico have by far the highest homicide rates and some of the highest life
+# satisfaction, so they can flip results on their own. The Why tab can leave them out.
+outlier_iso   <- c("COL", "MEX")
+outlier_names <- "Colombia and Mexico"
+outlier_countries <- c("Colombia", "Mexico")
+
+# "Europe only" switch: EU members, the UK, EFTA (Norway, Iceland, Switzerland), plus Serbia, Türkiye and Russia.
+# Türkiye is a judgment call (mostly in Asia, but grouped with Europe in OECD comparisons). Israel is left out.
+europe_iso <- c("AUT", "BEL", "BGR", "CHE", "CYP", "CZE", "DEU", "DNK", "ESP", "EST", "FIN", "FRA", "GBR",
+                "GRC", "HRV", "HUN", "IRL", "ISL", "ITA", "LTU", "LUX", "LVA", "MLT", "NLD", "NOR", "POL",
+                "PRT", "ROU", "RUS", "SRB", "SVK", "SVN", "SWE", "TUR")
+iso_to_country <- distinct(yearly, iso3, country)
+
+countries_ls <- period %>% filter(!is.na(life_satisfaction)) %>% distinct(country) %>% pull() %>% sort()
+
+# one row per country: the average of its periods (avoids counting a country 3 times)
+country_avg <- period %>%
+  group_by(iso3, country) %>%
+  summarise(across(c(life_satisfaction, all_of(factors$var)), ~ mean(.x, na.rm = TRUE)), .groups = "drop") %>%
+  mutate(across(where(is.numeric), ~ ifelse(is.nan(.x), NA, .x)))
+
+# correlation of every factor with life satisfaction
+corr_table <- function(df) {
+  map_dfr(factors$var, function(v) {
+    ok <- complete.cases(df$life_satisfaction, df[[v]])
+    n  <- sum(ok)
+    if (n < 8) return(tibble(var = v, r = NA_real_, lo = NA_real_, hi = NA_real_, n = n))
+    ct <- cor.test(df$life_satisfaction[ok], df[[v]][ok])
+    tibble(var = v, r = unname(ct$estimate), lo = ct$conf.int[1], hi = ct$conf.int[2], n = n)
+  }) %>% left_join(factors, by = "var")
+}
+
+# ---- game: country-periods with a score and enough clues to make a fair guess
+clue_vars <- c("social_support_pct", "feeling_lonely_pct", "satisfaction_relationships",
+               "health_good_15plus", "edu_tertiary_25_64", "safety_homicides_per100k")
+game_pool <- period %>%
+  filter(!is.na(life_satisfaction)) %>%
+  filter(rowSums(!is.na(across(all_of(clue_vars)))) >= 4)
+clue_avgs <- period %>% summarise(across(all_of(clue_vars), ~ mean(.x, na.rm = TRUE)))
+
+# ---- shared plotly styling
+plotly_base <- function(p, ...) {
+  p %>%
+    layout(font = list(family = "system-ui, -apple-system, 'Segoe UI', sans-serif", color = ink, size = 13),
+           paper_bgcolor = "rgba(0,0,0,0)", plot_bgcolor = "rgba(0,0,0,0)",
+           hoverlabel = list(bgcolor = "white", bordercolor = grid_col, font = list(color = ink)),
+           ...) %>%
+    config(displayModeBar = FALSE)
+}
+axis_style <- function(title = "", ...) {
+  list(title = list(text = title, font = list(color = ink_2, size = 12)),
+       gridcolor = grid_col, zeroline = FALSE, linecolor = "#c2c2c2",
+       tickfont = list(color = ink_2), ...)
+}
+
+app_theme <- bs_theme(
+  version = 5, bg = "#ffffff", fg = ink, primary = col_main, secondary = "#3d4a5c",
+  base_font = font_collection("system-ui", "-apple-system", "Segoe UI", "sans-serif"),
+  "navbar-bg" = "#ffffff"
+)

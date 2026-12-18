@@ -1,0 +1,9 @@
+# shinyapps.io deployment details
+rsconnect/
+
+# R session files
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+.Renviron

@@ -1,0 +1,196 @@
+page_navbar(
+  id = "nav",
+  title = tags$span(tags$strong("Fine, Thanks"),
+                    tags$span(class = "tagline", "How satisfied are we, really, and why?")),
+  theme = app_theme,
+  window_title = "Fine, Thanks",
+  fillable = FALSE,
+  header = tagList(tags$head(tags$style(HTML("
+    body { background: #f9f9f9; }
+    .tagline { color: #666; font-size: .9rem; margin-left: .6rem; font-weight: 400; }
+    .hero-num { font-size: 4.5rem; font-weight: 700; line-height: 1; }
+    .hero-num small { font-size: 1.6rem; color: #666; font-weight: 400; }
+    .hero-sub { color: #666; margin-top: .4rem; }
+    .clue { border: 1px solid rgba(11,11,11,.1); border-radius: 12px; padding: .9rem 1rem; background: #fff; height: 100%; }
+    .clue .clue-label { color: #666; font-size: .85rem; }
+    .clue .clue-val { font-size: 1.6rem; font-weight: 700; }
+    .clue .clue-avg { color: #666; font-size: .8rem; }
+    .reveal { font-size: 1.15rem; }
+    .muted { color: #666; }
+    .card { border-radius: 14px; }
+    h6 { font-weight: 700; margin-top: 1rem; }
+    .theme-dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:6px; }
+  "))), uiOutput("drop_banner")),
+
+  # ---------------------------------------------------------------- 1. Scoreboard
+  nav_panel(
+    "Scoreboard", icon = icon("ranking-star"),
+    layout_columns(
+      col_widths = c(3, 3, 3, 3),
+      uiOutput("vb_avg"), uiOutput("vb_top"), uiOutput("vb_bottom"), uiOutput("vb_n")
+    ),
+    radioButtons("sb_period", NULL, choices = periods, selected = latest_period, inline = TRUE),
+    layout_columns(
+      col_widths = c(8, 4),
+      card(card_header("Life satisfaction on the map",
+                       tags$small(class = "muted", " (click a country to see its card)")),
+           radioButtons("map_view", NULL, choices = c("Europe", "World"), selected = "Europe", inline = TRUE),
+           plotlyOutput("map", height = "520px")),
+      card(card_header("The ranking"), plotlyOutput("rank", height = "520px"))
+    )
+  ),
+
+  # ---------------------------------------------------------------- 2. The Why
+  nav_panel(
+    "The Why", icon = icon("magnifying-glass-chart"),
+    layout_columns(
+      col_widths = c(5, 7),
+      card(
+        card_header("What moves with life satisfaction?"),
+        radioButtons("why_unit", NULL, inline = TRUE,
+                     choices = c("Each country once (its average)" = "avg",
+                                 "Every country and period" = "all")),
+        input_switch("why_drop", "Leave out Colombia and Mexico", value = FALSE),
+        input_switch("why_europe", "Europe only", value = FALSE),
+        tags$small(class = "muted", style = "margin-top:-.5rem;display:block;",
+                   "Both switches apply to every tab."),
+        plotlyOutput("corr_plot", height = "440px"),
+        tags$small(class = "muted",
+          "Correlation r, with 95% confidence interval. Right of zero: countries with more of this tend to be more satisfied. ",
+          "Click a row to see the countries behind it. Correlation is not causation.")
+      ),
+      card(
+        card_header(uiOutput("why_title", inline = TRUE)),
+        layout_columns(
+          col_widths = c(7, 5),
+          selectInput("why_var", "Factor:", choices = factor_choices, selected = "social_support_pct", width = "100%"),
+          selectizeInput("why_find", "Find a country:", choices = c("Type to search..." = "", countries_ls),
+                         width = "100%", options = list(placeholder = "Type to search...", allowEmptyOption = TRUE))
+        ),
+        uiOutput("why_find_note"),
+        plotlyOutput("why_scatter", height = "460px")
+      )
+    ),
+    uiOutput("why_takeaway")
+  ),
+
+  # ---------------------------------------------------------------- 3. On the Move
+  nav_panel(
+    "On the Move", icon = icon("person-running"),
+    card(
+      card_header("Press play: how countries moved between periods"),
+      layout_columns(
+        col_widths = c(6, 6),
+        selectInput("move_x", "Across the bottom:", choices = factor_choices,
+                    selected = "health_good_15plus", width = "100%"),
+        selectInput("move_highlight", "Follow a country:", choices = c("None", countries_ls),
+                    selected = "None", width = "100%")
+      ),
+      uiOutput("move_note"),
+      plotlyOutput("move_plot", height = "560px"),
+      tags$small(class = "muted",
+        "Each bubble is a country, averaged over the period. Countries appear only in periods where both measures exist.")
+    )
+  ),
+
+  # ---------------------------------------------------------------- 3b. Year by Year
+  nav_panel(
+    "Year by Year", icon = icon("calendar-days"),
+    layout_columns(
+      col_widths = c(4, 8),
+      selectInput("yy_var", "Measure:", choices = c("Life satisfaction (0-10)" = "life_satisfaction", factor_choices),
+                  width = "100%"),
+      selectizeInput("yy_countries", "Countries (up to 8):", choices = sort(unique(yearly$country)),
+                     selected = c("Canada", "Denmark", "Switzerland", "United Kingdom"), multiple = TRUE,
+                     options = list(maxItems = 8, plugins = list("remove_button")), width = "100%")
+    ),
+    card(
+      card_header(uiOutput("yy_title", inline = TRUE)),
+      plotlyOutput("yy_lines", height = "440px"),
+      tags$small(class = "muted",
+        "Dots are real values. A solid line joins back-to-back years; a dashed line crosses years with no data. ",
+        "Missing years are left blank, never filled in.")
+    ),
+    card(
+      card_header("Head to head: compare two years"),
+      layout_columns(
+        col_widths = c(3, 3, 6),
+        selectInput("yy_a", "Year A:", choices = NULL, width = "100%"),
+        selectInput("yy_b", "Year B:", choices = NULL, width = "100%"),
+        uiOutput("yy_summary")
+      ),
+      plotlyOutput("yy_dumbbell", height = "620px"),
+      tags$small(class = "muted", "Only countries with data in both years are shown, sorted by how much they changed.")
+    )
+  ),
+
+  # ---------------------------------------------------------------- 4. Country Card
+  nav_panel(
+    "Country Card", icon = icon("id-card"),
+    layout_columns(
+      col_widths = c(4, 4, 4),
+      selectInput("cc_country", "Country:", choices = countries_ls, selected = "Denmark", width = "100%"),
+      selectInput("cc_compare", "Compare with:", choices = c("Nobody" = "", countries_ls), width = "100%"),
+      radioButtons("cc_period", "Period:", choices = periods, selected = latest_period, inline = TRUE)
+    ),
+    layout_columns(
+      col_widths = c(4, 8),
+      card(card_body(uiOutput("cc_hero")), card_header("Life satisfaction over time"),
+           plotlyOutput("cc_trend", height = "230px")),
+      card(card_header("Where it ranks on each factor",
+                       tags$small(class = "muted", " (grey dots = every other country; further right = more of it)")),
+           plotlyOutput("cc_strip", height = "520px"))
+    )
+  ),
+
+  # ---------------------------------------------------------------- 5. Guess the Score
+  nav_panel(
+    "Guess the Score", icon = icon("dice"),
+    layout_columns(
+      col_widths = c(8, 4),
+      card(
+        card_header(uiOutput("game_header", inline = TRUE)),
+        tags$p(class = "muted", "A mystery country. Here's what we know about it. How satisfied with life are its people, out of 10?"),
+        uiOutput("game_clues"),
+        tags$br(),
+        sliderInput("guess", "Your guess:", min = 0, max = 10, value = 5, step = 0.1, width = "100%"),
+        div(actionButton("lock", "Lock it in", class = "btn-primary"),
+            actionButton("next_round", "Next mystery country", class = "btn-outline-secondary")),
+        tags$br(),
+        uiOutput("game_reveal")
+      ),
+      card(card_header("Your score"), uiOutput("game_score"),
+           tags$small(class = "muted", "100 points for a perfect guess, losing 40 for every point you're off."))
+    )
+  ),
+
+  # ---------------------------------------------------------------- 6. About
+  nav_panel(
+    "About the Data", icon = icon("circle-info"),
+    layout_columns(
+      col_widths = c(5, 7),
+      card(
+        card_header("Where this comes from"),
+        tags$p("Fine, Thanks asks one question: ", tags$strong("how satisfied with life are people in each country, and what goes along with it?")),
+        tags$p("Everything comes from the ", tags$a(href = "https://data-explorer.oecd.org/", "OECD Data Explorer", target = "_blank", .noWS = "after"),
+               ": life satisfaction and social connections (OECD How's Life?), perceived health status, adults' educational attainment and regional safety statistics."),
+        tags$h6("How the data was combined"),
+        tags$ul(
+          tags$li("One row per country per year, then averaged into three periods: 2010-2014, 2015-2019 and 2020-2023."),
+          tags$li("The datasets split ages differently, so each measure uses its own all-ages total: education covers ages 25-64, health covers 15+, and the social measures cover the whole adult population."),
+          tags$li("Missing values are left missing, not filled in. A country only appears in a chart when it has the data that chart needs.")
+        ),
+        tags$h6("Things to keep in mind"),
+        tags$ul(
+          tags$li("Life satisfaction is the sparsest measure. Most countries have it only in survey years (2013, 2018, 2021-2023)."),
+          tags$li("'Someone to count on' comes from the Gallup World Poll, which pools about three years at a time, so neighbouring years repeat the same value."),
+          tags$li("Survey wording and age cut-offs differ a little between countries (for example, Mexico surveys people 18+, and Korea surveyed 19-69 year olds until 2019)."),
+          tags$li("These are country averages. They describe countries, not individual people, and correlations don't prove one thing causes another.")
+        )
+      ),
+      card(card_header("What data exists, by country and year"),
+           plotOutput("coverage_plot", height = "760px"))
+    ),
+    card(card_header("The full table (one row per country per period)"), DTOutput("table"))
+  )
+)

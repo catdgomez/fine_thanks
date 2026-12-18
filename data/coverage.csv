@@ -1,0 +1,2558 @@
+country,year,source
+Japan,2014,Education
+Japan,2015,Education
+Japan,2016,Education
+Japan,2017,Education
+Japan,2018,Education
+Japan,2019,Education
+Japan,2020,Education
+Japan,2021,Education
+Japan,2022,Education
+Japan,2023,Education
+Australia,2010,Education
+Australia,2011,Education
+Australia,2012,Education
+Australia,2013,Education
+Belgium,2010,Education
+Belgium,2011,Education
+Belgium,2012,Education
+Belgium,2013,Education
+Chile,2011,Education
+Czechia,2010,Education
+Czechia,2011,Education
+Czechia,2012,Education
+Czechia,2013,Education
+Finland,2016,Education
+Germany,2010,Education
+Germany,2011,Education
+Germany,2012,Education
+Germany,2013,Education
+Greece,2010,Education
+Greece,2011,Education
+Greece,2012,Education
+Greece,2013,Education
+Ireland,2010,Education
+Ireland,2011,Education
+Ireland,2012,Education
+Ireland,2013,Education
+Israel,2010,Education
+Israel,2011,Education
+Israel,2012,Education
+Israel,2013,Education
+Italy,2010,Education
+Italy,2011,Education
+Italy,2012,Education
+Italy,2013,Education
+Korea,2010,Education
+Korea,2011,Education
+Lithuania,2010,Education
+Lithuania,2011,Education
+Lithuania,2012,Education
+Lithuania,2013,Education
+Luxembourg,2010,Education
+Luxembourg,2011,Education
+Luxembourg,2012,Education
+Luxembourg,2013,Education
+Netherlands,2010,Education
+Netherlands,2011,Education
+Netherlands,2012,Education
+Netherlands,2013,Education
+Poland,2010,Education
+Poland,2011,Education
+Poland,2012,Education
+Poland,2013,Education
+Slovak Republic,2010,Education
+Slovak Republic,2011,Education
+Slovak Republic,2012,Education
+Slovak Republic,2013,Education
+Slovenia,2010,Education
+Slovenia,2011,Education
+Slovenia,2012,Education
+Slovenia,2013,Education
+Sweden,2010,Education
+Sweden,2011,Education
+Sweden,2012,Education
+Sweden,2013,Education
+Switzerland,2010,Education
+Switzerland,2011,Education
+Switzerland,2012,Education
+Switzerland,2013,Education
+Türkiye,2010,Education
+Türkiye,2011,Education
+Türkiye,2012,Education
+Türkiye,2013,Education
+United Kingdom,2010,Education
+United Kingdom,2011,Education
+United Kingdom,2012,Education
+United Kingdom,2013,Education
+Brazil,2011,Education
+Brazil,2012,Education
+Brazil,2013,Education
+Brazil,2014,Education
+Brazil,2015,Education
+Indonesia,2010,Education
+Romania,2015,Education
+Japan,2010,Education
+Japan,2011,Education
+Japan,2012,Education
+Japan,2013,Education
+Peru,2023,Education
+Costa Rica,2010,Education
+Costa Rica,2011,Education
+Costa Rica,2012,Education
+Costa Rica,2013,Education
+United States,2010,Education
+United States,2011,Education
+United States,2012,Education
+United States,2013,Education
+Canada,2010,Education
+Canada,2011,Education
+Canada,2012,Education
+Canada,2013,Education
+Iceland,2010,Education
+Iceland,2011,Education
+Iceland,2012,Education
+Iceland,2013,Education
+Mexico,2010,Education
+Mexico,2011,Education
+Mexico,2012,Education
+Austria,2010,Education
+Austria,2011,Education
+Austria,2012,Education
+Colombia,2010,Education
+Colombia,2011,Education
+Colombia,2012,Education
+Denmark,2010,Education
+Denmark,2011,Education
+Denmark,2012,Education
+Estonia,2010,Education
+Estonia,2011,Education
+Estonia,2012,Education
+Finland,2010,Education
+Finland,2011,Education
+Finland,2012,Education
+France,2010,Education
+France,2011,Education
+France,2012,Education
+Hungary,2010,Education
+Hungary,2011,Education
+Hungary,2012,Education
+Korea,2012,Education
+Latvia,2010,Education
+Latvia,2011,Education
+Latvia,2012,Education
+Norway,2010,Education
+Norway,2011,Education
+Norway,2012,Education
+Portugal,2010,Education
+Portugal,2011,Education
+Portugal,2012,Education
+Spain,2010,Education
+Spain,2011,Education
+Spain,2012,Education
+Argentina,2010,Education
+Argentina,2011,Education
+Argentina,2012,Education
+China,2010,Education
+India,2011,Education
+India,2012,Education
+Indonesia,2011,Education
+Indonesia,2012,Education
+South Africa,2010,Education
+South Africa,2011,Education
+South Africa,2012,Education
+New Zealand,2010,Education
+New Zealand,2011,Education
+New Zealand,2012,Education
+Austria,2013,Education
+Chile,2013,Education
+Colombia,2013,Education
+Denmark,2013,Education
+Estonia,2013,Education
+Finland,2013,Education
+France,2013,Education
+Hungary,2013,Education
+Korea,2013,Education
+Latvia,2013,Education
+Mexico,2013,Education
+New Zealand,2013,Education
+Norway,2013,Education
+Portugal,2013,Education
+Spain,2013,Education
+Argentina,2013,Education
+Indonesia,2013,Education
+South Africa,2013,Education
+Australia,2014,Education
+Austria,2014,Education
+Belgium,2014,Education
+Canada,2014,Education
+Colombia,2014,Education
+Costa Rica,2014,Education
+Czechia,2014,Education
+Denmark,2014,Education
+Estonia,2014,Education
+Finland,2014,Education
+France,2014,Education
+Germany,2014,Education
+Greece,2014,Education
+Hungary,2014,Education
+Iceland,2014,Education
+Ireland,2014,Education
+Israel,2014,Education
+Italy,2014,Education
+Korea,2014,Education
+Latvia,2014,Education
+Lithuania,2014,Education
+Luxembourg,2014,Education
+Mexico,2014,Education
+Netherlands,2014,Education
+New Zealand,2014,Education
+Norway,2014,Education
+Poland,2014,Education
+Portugal,2014,Education
+Slovak Republic,2014,Education
+Slovenia,2014,Education
+Spain,2014,Education
+Sweden,2014,Education
+Switzerland,2014,Education
+Türkiye,2014,Education
+United Kingdom,2014,Education
+United States,2014,Education
+Argentina,2014,Education
+Indonesia,2014,Education
+South Africa,2014,Education
+Australia,2018,Education
+Austria,2018,Education
+Belgium,2018,Education
+Canada,2018,Education
+Colombia,2018,Education
+Costa Rica,2018,Education
+Czechia,2018,Education
+Denmark,2018,Education
+Estonia,2018,Education
+Finland,2018,Education
+France,2018,Education
+Germany,2018,Education
+Greece,2018,Education
+Hungary,2018,Education
+Iceland,2018,Education
+Ireland,2018,Education
+Israel,2018,Education
+Italy,2018,Education
+Korea,2018,Education
+Latvia,2018,Education
+Lithuania,2018,Education
+Luxembourg,2018,Education
+Mexico,2018,Education
+Netherlands,2018,Education
+New Zealand,2018,Education
+Norway,2018,Education
+Poland,2018,Education
+Portugal,2018,Education
+Slovak Republic,2018,Education
+Slovenia,2018,Education
+Spain,2018,Education
+Sweden,2018,Education
+Switzerland,2018,Education
+Türkiye,2018,Education
+United Kingdom,2018,Education
+United States,2018,Education
+Argentina,2018,Education
+Brazil,2018,Education
+India,2018,Education
+Indonesia,2018,Education
+South Africa,2018,Education
+Australia,2017,Education
+Austria,2017,Education
+Belgium,2017,Education
+Canada,2017,Education
+Chile,2017,Education
+Colombia,2017,Education
+Costa Rica,2017,Education
+Czechia,2017,Education
+Denmark,2017,Education
+Estonia,2017,Education
+Finland,2017,Education
+France,2017,Education
+Germany,2017,Education
+Greece,2017,Education
+Hungary,2017,Education
+Iceland,2017,Education
+Ireland,2017,Education
+Israel,2017,Education
+Italy,2017,Education
+Korea,2017,Education
+Latvia,2017,Education
+Lithuania,2017,Education
+Luxembourg,2017,Education
+Mexico,2017,Education
+Netherlands,2017,Education
+New Zealand,2017,Education
+Norway,2017,Education
+Poland,2017,Education
+Portugal,2017,Education
+Slovak Republic,2017,Education
+Slovenia,2017,Education
+Spain,2017,Education
+Sweden,2017,Education
+Switzerland,2017,Education
+Türkiye,2017,Education
+United Kingdom,2017,Education
+United States,2017,Education
+Argentina,2017,Education
+Brazil,2017,Education
+Indonesia,2017,Education
+South Africa,2017,Education
+Australia,2016,Education
+Austria,2016,Education
+Belgium,2016,Education
+Canada,2016,Education
+Colombia,2016,Education
+Costa Rica,2016,Education
+Czechia,2016,Education
+Denmark,2016,Education
+Estonia,2016,Education
+France,2016,Education
+Germany,2016,Education
+Greece,2016,Education
+Hungary,2016,Education
+Iceland,2016,Education
+Ireland,2016,Education
+Israel,2016,Education
+Italy,2016,Education
+Korea,2016,Education
+Latvia,2016,Education
+Lithuania,2016,Education
+Luxembourg,2016,Education
+Mexico,2016,Education
+Netherlands,2016,Education
+New Zealand,2016,Education
+Norway,2016,Education
+Poland,2016,Education
+Portugal,2016,Education
+Slovak Republic,2016,Education
+Slovenia,2016,Education
+Spain,2016,Education
+Sweden,2016,Education
+Switzerland,2016,Education
+Türkiye,2016,Education
+United Kingdom,2016,Education
+United States,2016,Education
+Brazil,2016,Education
+Bulgaria,2016,Education
+Croatia,2016,Education
+Indonesia,2016,Education
+Peru,2016,Education
+South Africa,2016,Education
+Australia,2015,Education
+Austria,2015,Education
+Belgium,2015,Education
+Canada,2015,Education
+Chile,2015,Education
+Colombia,2015,Education
+Costa Rica,2015,Education
+Czechia,2015,Education
+Denmark,2015,Education
+Estonia,2015,Education
+Finland,2015,Education
+France,2015,Education
+Germany,2015,Education
+Greece,2015,Education
+Hungary,2015,Education
+Iceland,2015,Education
+Ireland,2015,Education
+Israel,2015,Education
+Italy,2015,Education
+Korea,2015,Education
+Latvia,2015,Education
+Lithuania,2015,Education
+Luxembourg,2015,Education
+Mexico,2015,Education
+Netherlands,2015,Education
+New Zealand,2015,Education
+Norway,2015,Education
+Poland,2015,Education
+Portugal,2015,Education
+Slovak Republic,2015,Education
+Slovenia,2015,Education
+Spain,2015,Education
+Sweden,2015,Education
+Switzerland,2015,Education
+Türkiye,2015,Education
+United Kingdom,2015,Education
+United States,2015,Education
+Bulgaria,2015,Education
+Indonesia,2015,Education
+South Africa,2015,Education
+Australia,2019,Education
+Austria,2019,Education
+Belgium,2019,Education
+Canada,2019,Education
+Colombia,2019,Education
+Costa Rica,2019,Education
+Czechia,2019,Education
+Denmark,2019,Education
+Estonia,2019,Education
+Finland,2019,Education
+France,2019,Education
+Germany,2019,Education
+Greece,2019,Education
+Hungary,2019,Education
+Iceland,2019,Education
+Ireland,2019,Education
+Israel,2019,Education
+Italy,2019,Education
+Korea,2019,Education
+Latvia,2019,Education
+Lithuania,2019,Education
+Luxembourg,2019,Education
+Mexico,2019,Education
+Netherlands,2019,Education
+New Zealand,2019,Education
+Norway,2019,Education
+Poland,2019,Education
+Portugal,2019,Education
+Slovak Republic,2019,Education
+Slovenia,2019,Education
+Spain,2019,Education
+Sweden,2019,Education
+Switzerland,2019,Education
+Türkiye,2019,Education
+United Kingdom,2019,Education
+United States,2019,Education
+Argentina,2019,Education
+Brazil,2019,Education
+Bulgaria,2019,Education
+Croatia,2019,Education
+India,2019,Education
+Indonesia,2019,Education
+Romania,2019,Education
+South Africa,2019,Education
+Australia,2020,Education
+Austria,2020,Education
+Belgium,2020,Education
+Canada,2020,Education
+Chile,2020,Education
+Colombia,2020,Education
+Costa Rica,2020,Education
+Czechia,2020,Education
+Denmark,2020,Education
+Estonia,2020,Education
+Finland,2020,Education
+France,2020,Education
+Germany,2020,Education
+Greece,2020,Education
+Hungary,2020,Education
+Iceland,2020,Education
+Ireland,2020,Education
+Israel,2020,Education
+Italy,2020,Education
+Korea,2020,Education
+Latvia,2020,Education
+Lithuania,2020,Education
+Luxembourg,2020,Education
+Mexico,2020,Education
+Netherlands,2020,Education
+New Zealand,2020,Education
+Norway,2020,Education
+Poland,2020,Education
+Portugal,2020,Education
+Slovak Republic,2020,Education
+Slovenia,2020,Education
+Spain,2020,Education
+Sweden,2020,Education
+Switzerland,2020,Education
+United Kingdom,2020,Education
+United States,2020,Education
+Argentina,2020,Education
+Brazil,2020,Education
+China,2020,Education
+India,2020,Education
+Indonesia,2020,Education
+South Africa,2020,Education
+Australia,2021,Education
+Austria,2021,Education
+Belgium,2021,Education
+Canada,2021,Education
+Colombia,2021,Education
+Costa Rica,2021,Education
+Czechia,2021,Education
+Denmark,2021,Education
+Estonia,2021,Education
+Finland,2021,Education
+France,2021,Education
+Germany,2021,Education
+Greece,2021,Education
+Hungary,2021,Education
+Iceland,2021,Education
+Ireland,2021,Education
+Israel,2021,Education
+Italy,2021,Education
+Korea,2021,Education
+Latvia,2021,Education
+Lithuania,2021,Education
+Luxembourg,2021,Education
+Mexico,2021,Education
+Netherlands,2021,Education
+New Zealand,2021,Education
+Norway,2021,Education
+Poland,2021,Education
+Portugal,2021,Education
+Slovak Republic,2021,Education
+Slovenia,2021,Education
+Spain,2021,Education
+Sweden,2021,Education
+Switzerland,2021,Education
+Türkiye,2021,Education
+United Kingdom,2021,Education
+United States,2021,Education
+Argentina,2021,Education
+Brazil,2021,Education
+India,2021,Education
+Indonesia,2021,Education
+Romania,2021,Education
+Australia,2023,Education
+Austria,2023,Education
+Belgium,2023,Education
+Canada,2023,Education
+Colombia,2023,Education
+Costa Rica,2023,Education
+Czechia,2023,Education
+Denmark,2023,Education
+Estonia,2023,Education
+Finland,2023,Education
+France,2023,Education
+Germany,2023,Education
+Greece,2023,Education
+Hungary,2023,Education
+Iceland,2023,Education
+Ireland,2023,Education
+Israel,2023,Education
+Italy,2023,Education
+Korea,2023,Education
+Latvia,2023,Education
+Lithuania,2023,Education
+Luxembourg,2023,Education
+Mexico,2023,Education
+Netherlands,2023,Education
+New Zealand,2023,Education
+Norway,2023,Education
+Poland,2023,Education
+Portugal,2023,Education
+Slovak Republic,2023,Education
+Slovenia,2023,Education
+Spain,2023,Education
+Sweden,2023,Education
+Switzerland,2023,Education
+Türkiye,2023,Education
+United Kingdom,2023,Education
+United States,2023,Education
+Argentina,2023,Education
+Brazil,2023,Education
+Bulgaria,2023,Education
+Croatia,2023,Education
+India,2023,Education
+Romania,2023,Education
+Australia,2022,Education
+Austria,2022,Education
+Belgium,2022,Education
+Canada,2022,Education
+Chile,2022,Education
+Colombia,2022,Education
+Costa Rica,2022,Education
+Czechia,2022,Education
+Denmark,2022,Education
+Estonia,2022,Education
+Finland,2022,Education
+France,2022,Education
+Germany,2022,Education
+Greece,2022,Education
+Hungary,2022,Education
+Iceland,2022,Education
+Ireland,2022,Education
+Israel,2022,Education
+Italy,2022,Education
+Korea,2022,Education
+Latvia,2022,Education
+Lithuania,2022,Education
+Luxembourg,2022,Education
+Mexico,2022,Education
+Netherlands,2022,Education
+New Zealand,2022,Education
+Norway,2022,Education
+Poland,2022,Education
+Portugal,2022,Education
+Slovak Republic,2022,Education
+Slovenia,2022,Education
+Spain,2022,Education
+Sweden,2022,Education
+Switzerland,2022,Education
+Türkiye,2022,Education
+United Kingdom,2022,Education
+United States,2022,Education
+Argentina,2022,Education
+Brazil,2022,Education
+Bulgaria,2022,Education
+India,2022,Education
+Indonesia,2022,Education
+Peru,2022,Education
+Romania,2022,Education
+South Africa,2022,Education
+Austria,2010,Health
+Austria,2011,Health
+Austria,2012,Health
+Austria,2013,Health
+Austria,2014,Health
+Austria,2015,Health
+Austria,2016,Health
+Austria,2017,Health
+Austria,2018,Health
+Austria,2019,Health
+Austria,2020,Health
+Austria,2021,Health
+Austria,2022,Health
+Austria,2023,Health
+Belgium,2010,Health
+Belgium,2011,Health
+Belgium,2012,Health
+Belgium,2013,Health
+Belgium,2014,Health
+Belgium,2015,Health
+Belgium,2016,Health
+Belgium,2017,Health
+Belgium,2018,Health
+Belgium,2019,Health
+Belgium,2020,Health
+Belgium,2021,Health
+Belgium,2022,Health
+Belgium,2023,Health
+Chile,2020,Health
+Colombia,2018,Health
+Colombia,2019,Health
+Czechia,2010,Health
+Czechia,2011,Health
+Czechia,2012,Health
+Czechia,2013,Health
+Czechia,2014,Health
+Czechia,2015,Health
+Czechia,2016,Health
+Czechia,2017,Health
+Czechia,2018,Health
+Czechia,2019,Health
+Czechia,2020,Health
+Czechia,2021,Health
+Czechia,2022,Health
+Czechia,2023,Health
+Denmark,2010,Health
+Denmark,2011,Health
+Denmark,2012,Health
+Denmark,2013,Health
+Denmark,2014,Health
+Denmark,2015,Health
+Denmark,2016,Health
+Denmark,2017,Health
+Denmark,2018,Health
+Denmark,2019,Health
+Denmark,2020,Health
+Denmark,2021,Health
+Denmark,2022,Health
+Denmark,2023,Health
+Estonia,2010,Health
+Estonia,2011,Health
+Estonia,2012,Health
+Estonia,2013,Health
+Estonia,2014,Health
+Estonia,2015,Health
+Estonia,2016,Health
+Estonia,2017,Health
+Estonia,2018,Health
+Estonia,2019,Health
+Estonia,2020,Health
+Estonia,2021,Health
+Estonia,2022,Health
+Estonia,2023,Health
+Finland,2010,Health
+Finland,2011,Health
+Finland,2012,Health
+Finland,2013,Health
+Finland,2014,Health
+Finland,2015,Health
+Finland,2016,Health
+Finland,2017,Health
+Finland,2018,Health
+Finland,2019,Health
+Finland,2020,Health
+Finland,2021,Health
+Finland,2022,Health
+Finland,2023,Health
+France,2010,Health
+France,2011,Health
+France,2012,Health
+France,2013,Health
+France,2014,Health
+France,2015,Health
+France,2016,Health
+France,2017,Health
+France,2018,Health
+France,2019,Health
+France,2020,Health
+France,2021,Health
+France,2022,Health
+France,2023,Health
+Germany,2010,Health
+Germany,2011,Health
+Germany,2012,Health
+Germany,2013,Health
+Germany,2014,Health
+Germany,2015,Health
+Germany,2016,Health
+Germany,2017,Health
+Germany,2018,Health
+Germany,2019,Health
+Germany,2020,Health
+Germany,2021,Health
+Germany,2022,Health
+Germany,2023,Health
+Greece,2010,Health
+Greece,2011,Health
+Greece,2012,Health
+Greece,2013,Health
+Greece,2014,Health
+Greece,2015,Health
+Greece,2016,Health
+Greece,2017,Health
+Greece,2018,Health
+Greece,2019,Health
+Greece,2020,Health
+Greece,2021,Health
+Greece,2022,Health
+Greece,2023,Health
+Hungary,2010,Health
+Hungary,2011,Health
+Hungary,2012,Health
+Hungary,2013,Health
+Hungary,2014,Health
+Hungary,2015,Health
+Hungary,2016,Health
+Hungary,2017,Health
+Hungary,2018,Health
+Hungary,2019,Health
+Hungary,2020,Health
+Hungary,2021,Health
+Hungary,2022,Health
+Hungary,2023,Health
+Iceland,2010,Health
+Iceland,2011,Health
+Iceland,2012,Health
+Iceland,2013,Health
+Iceland,2014,Health
+Iceland,2015,Health
+Iceland,2016,Health
+Iceland,2017,Health
+Iceland,2018,Health
+Iceland,2019,Health
+Iceland,2020,Health
+Iceland,2021,Health
+Ireland,2010,Health
+Ireland,2011,Health
+Ireland,2012,Health
+Ireland,2013,Health
+Ireland,2014,Health
+Ireland,2015,Health
+Ireland,2016,Health
+Ireland,2017,Health
+Ireland,2018,Health
+Ireland,2019,Health
+Ireland,2020,Health
+Ireland,2021,Health
+Ireland,2022,Health
+Ireland,2023,Health
+Israel,2019,Health
+Israel,2020,Health
+Italy,2010,Health
+Italy,2011,Health
+Italy,2012,Health
+Italy,2013,Health
+Italy,2014,Health
+Italy,2015,Health
+Italy,2016,Health
+Italy,2017,Health
+Italy,2018,Health
+Italy,2019,Health
+Italy,2021,Health
+Italy,2022,Health
+Italy,2023,Health
+Japan,2010,Health
+Japan,2013,Health
+Japan,2016,Health
+Japan,2019,Health
+Japan,2022,Health
+Korea,2010,Health
+Korea,2012,Health
+Korea,2014,Health
+Korea,2016,Health
+Korea,2018,Health
+Korea,2020,Health
+Korea,2022,Health
+Latvia,2010,Health
+Latvia,2011,Health
+Latvia,2012,Health
+Latvia,2013,Health
+Latvia,2014,Health
+Latvia,2015,Health
+Latvia,2016,Health
+Latvia,2017,Health
+Latvia,2018,Health
+Latvia,2019,Health
+Latvia,2020,Health
+Latvia,2021,Health
+Latvia,2022,Health
+Latvia,2023,Health
+Lithuania,2010,Health
+Lithuania,2011,Health
+Lithuania,2012,Health
+Lithuania,2013,Health
+Lithuania,2014,Health
+Lithuania,2015,Health
+Lithuania,2016,Health
+Lithuania,2017,Health
+Lithuania,2018,Health
+Lithuania,2019,Health
+Lithuania,2020,Health
+Lithuania,2021,Health
+Lithuania,2022,Health
+Lithuania,2023,Health
+Luxembourg,2010,Health
+Luxembourg,2011,Health
+Luxembourg,2012,Health
+Luxembourg,2013,Health
+Luxembourg,2014,Health
+Luxembourg,2015,Health
+Luxembourg,2016,Health
+Luxembourg,2017,Health
+Luxembourg,2018,Health
+Luxembourg,2019,Health
+Luxembourg,2020,Health
+Luxembourg,2021,Health
+Luxembourg,2022,Health
+Luxembourg,2023,Health
+Netherlands,2010,Health
+Netherlands,2011,Health
+Netherlands,2012,Health
+Netherlands,2013,Health
+Netherlands,2014,Health
+Netherlands,2015,Health
+Netherlands,2016,Health
+Netherlands,2017,Health
+Netherlands,2018,Health
+Netherlands,2019,Health
+Netherlands,2020,Health
+Netherlands,2021,Health
+Netherlands,2022,Health
+Netherlands,2023,Health
+Norway,2010,Health
+Norway,2011,Health
+Norway,2012,Health
+Norway,2013,Health
+Norway,2014,Health
+Norway,2015,Health
+Norway,2016,Health
+Norway,2017,Health
+Norway,2018,Health
+Norway,2019,Health
+Norway,2020,Health
+Norway,2021,Health
+Norway,2022,Health
+Norway,2023,Health
+Poland,2010,Health
+Poland,2011,Health
+Poland,2012,Health
+Poland,2013,Health
+Poland,2014,Health
+Poland,2015,Health
+Poland,2016,Health
+Poland,2017,Health
+Poland,2018,Health
+Poland,2019,Health
+Poland,2020,Health
+Poland,2021,Health
+Poland,2022,Health
+Poland,2023,Health
+Portugal,2010,Health
+Portugal,2011,Health
+Portugal,2012,Health
+Portugal,2013,Health
+Portugal,2014,Health
+Portugal,2015,Health
+Portugal,2016,Health
+Portugal,2017,Health
+Portugal,2018,Health
+Portugal,2019,Health
+Portugal,2020,Health
+Portugal,2021,Health
+Portugal,2022,Health
+Portugal,2023,Health
+Slovak Republic,2010,Health
+Slovak Republic,2011,Health
+Slovak Republic,2012,Health
+Slovak Republic,2013,Health
+Slovak Republic,2014,Health
+Slovak Republic,2015,Health
+Slovak Republic,2016,Health
+Slovak Republic,2017,Health
+Slovak Republic,2018,Health
+Slovak Republic,2019,Health
+Slovak Republic,2020,Health
+Slovak Republic,2021,Health
+Slovak Republic,2022,Health
+Slovak Republic,2023,Health
+Slovenia,2010,Health
+Slovenia,2011,Health
+Slovenia,2012,Health
+Slovenia,2013,Health
+Slovenia,2014,Health
+Slovenia,2015,Health
+Slovenia,2016,Health
+Slovenia,2017,Health
+Slovenia,2018,Health
+Slovenia,2019,Health
+Slovenia,2020,Health
+Slovenia,2021,Health
+Slovenia,2022,Health
+Slovenia,2023,Health
+Spain,2010,Health
+Spain,2011,Health
+Spain,2012,Health
+Spain,2013,Health
+Spain,2014,Health
+Spain,2015,Health
+Spain,2016,Health
+Spain,2017,Health
+Spain,2018,Health
+Spain,2019,Health
+Spain,2020,Health
+Spain,2021,Health
+Spain,2022,Health
+Spain,2023,Health
+Sweden,2010,Health
+Sweden,2011,Health
+Sweden,2012,Health
+Sweden,2013,Health
+Sweden,2014,Health
+Sweden,2015,Health
+Sweden,2016,Health
+Sweden,2017,Health
+Sweden,2018,Health
+Sweden,2019,Health
+Sweden,2020,Health
+Sweden,2021,Health
+Sweden,2022,Health
+Sweden,2023,Health
+Switzerland,2010,Health
+Switzerland,2011,Health
+Switzerland,2012,Health
+Switzerland,2013,Health
+Switzerland,2014,Health
+Switzerland,2015,Health
+Switzerland,2016,Health
+Switzerland,2017,Health
+Switzerland,2018,Health
+Switzerland,2019,Health
+Switzerland,2020,Health
+Switzerland,2021,Health
+Switzerland,2022,Health
+Switzerland,2023,Health
+Türkiye,2010,Health
+Türkiye,2011,Health
+Türkiye,2012,Health
+Türkiye,2013,Health
+Türkiye,2014,Health
+Türkiye,2015,Health
+Türkiye,2016,Health
+Türkiye,2017,Health
+Türkiye,2018,Health
+Türkiye,2019,Health
+Türkiye,2020,Health
+Türkiye,2021,Health
+Türkiye,2022,Health
+Türkiye,2023,Health
+United Kingdom,2010,Health
+United Kingdom,2011,Health
+United Kingdom,2012,Health
+United Kingdom,2013,Health
+United Kingdom,2014,Health
+United Kingdom,2015,Health
+United Kingdom,2016,Health
+United Kingdom,2017,Health
+United Kingdom,2018,Health
+United Kingdom,2021,Health
+United Kingdom,2022,Health
+United Kingdom,2023,Health
+Bulgaria,2010,Health
+Bulgaria,2011,Health
+Bulgaria,2012,Health
+Bulgaria,2013,Health
+Bulgaria,2014,Health
+Bulgaria,2015,Health
+Bulgaria,2016,Health
+Bulgaria,2017,Health
+Bulgaria,2018,Health
+Bulgaria,2019,Health
+Bulgaria,2020,Health
+Bulgaria,2021,Health
+Bulgaria,2022,Health
+Bulgaria,2023,Health
+Croatia,2010,Health
+Croatia,2011,Health
+Croatia,2012,Health
+Croatia,2013,Health
+Croatia,2014,Health
+Croatia,2015,Health
+Croatia,2016,Health
+Croatia,2017,Health
+Croatia,2018,Health
+Croatia,2019,Health
+Croatia,2020,Health
+Croatia,2021,Health
+Croatia,2022,Health
+Croatia,2023,Health
+Romania,2010,Health
+Romania,2011,Health
+Romania,2012,Health
+Romania,2013,Health
+Romania,2014,Health
+Romania,2015,Health
+Romania,2016,Health
+Romania,2017,Health
+Romania,2018,Health
+Romania,2019,Health
+Romania,2020,Health
+Romania,2021,Health
+Romania,2022,Health
+Romania,2023,Health
+Australia,2011,Health
+Australia,2014,Health
+Australia,2017,Health
+Australia,2022,Health
+Chile,2013,Health
+Chile,2015,Health
+Chile,2017,Health
+Chile,2021,Health
+Costa Rica,2018,Health
+United Kingdom,2019,Health
+United Kingdom,2020,Health
+Israel,2010,Health
+Israel,2011,Health
+Israel,2012,Health
+Israel,2013,Health
+Israel,2014,Health
+Israel,2015,Health
+Israel,2016,Health
+Israel,2017,Health
+Israel,2018,Health
+Israel,2021,Health
+Israel,2022,Health
+Israel,2023,Health
+New Zealand,2012,Health
+New Zealand,2013,Health
+New Zealand,2014,Health
+New Zealand,2015,Health
+New Zealand,2016,Health
+New Zealand,2017,Health
+New Zealand,2018,Health
+New Zealand,2019,Health
+New Zealand,2020,Health
+New Zealand,2021,Health
+New Zealand,2022,Health
+New Zealand,2023,Health
+Canada,2015,Health
+Canada,2023,Health
+Canada,2010,Health
+Canada,2011,Health
+Canada,2012,Health
+Canada,2013,Health
+Canada,2014,Health
+Canada,2016,Health
+Canada,2017,Health
+Canada,2018,Health
+Canada,2019,Health
+Canada,2020,Health
+Canada,2021,Health
+Canada,2022,Health
+United States,2010,Health
+United States,2011,Health
+United States,2012,Health
+United States,2013,Health
+United States,2014,Health
+United States,2015,Health
+United States,2016,Health
+United States,2017,Health
+United States,2018,Health
+United States,2020,Health
+United States,2021,Health
+United States,2022,Health
+United States,2023,Health
+United States,2019,Health
+Peru,2010,Safety
+Poland,2010,Safety
+Germany,2010,Safety
+Estonia,2010,Safety
+United States,2010,Safety
+France,2010,Safety
+Canada,2010,Safety
+United Kingdom,2010,Safety
+Greece,2010,Safety
+New Zealand,2010,Safety
+Russia,2010,Safety
+Japan,2010,Safety
+Latvia,2010,Safety
+Hungary,2010,Safety
+Colombia,2010,Safety
+Luxembourg,2010,Safety
+Ireland,2010,Safety
+Austria,2010,Safety
+Türkiye,2010,Safety
+Slovenia,2010,Safety
+Chile,2010,Safety
+Mexico,2010,Safety
+Australia,2010,Safety
+Australia,2011,Safety
+Mexico,2011,Safety
+Chile,2011,Safety
+Slovenia,2011,Safety
+Türkiye,2011,Safety
+Austria,2011,Safety
+Ireland,2011,Safety
+Luxembourg,2011,Safety
+Colombia,2011,Safety
+Hungary,2011,Safety
+Japan,2011,Safety
+Russia,2011,Safety
+New Zealand,2011,Safety
+Greece,2011,Safety
+United Kingdom,2011,Safety
+Canada,2011,Safety
+France,2011,Safety
+United States,2011,Safety
+Estonia,2011,Safety
+Germany,2011,Safety
+Slovak Republic,2011,Safety
+Poland,2011,Safety
+Peru,2011,Safety
+Peru,2012,Safety
+Poland,2012,Safety
+Slovak Republic,2012,Safety
+Romania,2012,Safety
+Germany,2012,Safety
+Estonia,2012,Safety
+United States,2012,Safety
+France,2012,Safety
+Canada,2012,Safety
+United Kingdom,2012,Safety
+Greece,2012,Safety
+New Zealand,2012,Safety
+Russia,2012,Safety
+Japan,2012,Safety
+Hungary,2012,Safety
+Colombia,2012,Safety
+Ireland,2012,Safety
+Austria,2012,Safety
+Portugal,2012,Safety
+Türkiye,2012,Safety
+Slovenia,2012,Safety
+Chile,2012,Safety
+Mexico,2012,Safety
+Australia,2012,Safety
+Australia,2013,Safety
+Mexico,2013,Safety
+Chile,2013,Safety
+Slovenia,2013,Safety
+Türkiye,2013,Safety
+Portugal,2013,Safety
+Ireland,2013,Safety
+Colombia,2013,Safety
+Latvia,2013,Safety
+Japan,2013,Safety
+Russia,2013,Safety
+New Zealand,2013,Safety
+Greece,2013,Safety
+United Kingdom,2013,Safety
+Canada,2013,Safety
+France,2013,Safety
+United States,2013,Safety
+Estonia,2013,Safety
+Germany,2013,Safety
+Romania,2013,Safety
+Slovak Republic,2013,Safety
+Poland,2013,Safety
+Peru,2013,Safety
+Peru,2014,Safety
+Poland,2014,Safety
+Slovak Republic,2014,Safety
+Romania,2014,Safety
+Germany,2014,Safety
+Estonia,2014,Safety
+United States,2014,Safety
+France,2014,Safety
+Canada,2014,Safety
+United Kingdom,2014,Safety
+Greece,2014,Safety
+New Zealand,2014,Safety
+Russia,2014,Safety
+Japan,2014,Safety
+Colombia,2014,Safety
+Ireland,2014,Safety
+Türkiye,2014,Safety
+Slovenia,2014,Safety
+Chile,2014,Safety
+Mexico,2014,Safety
+Australia,2014,Safety
+Australia,2015,Safety
+Mexico,2015,Safety
+Chile,2015,Safety
+Slovenia,2015,Safety
+Türkiye,2015,Safety
+Colombia,2015,Safety
+Japan,2015,Safety
+Russia,2015,Safety
+Greece,2015,Safety
+United Kingdom,2015,Safety
+Canada,2015,Safety
+France,2015,Safety
+United States,2015,Safety
+Estonia,2015,Safety
+Germany,2015,Safety
+Romania,2015,Safety
+Slovak Republic,2015,Safety
+Poland,2015,Safety
+Poland,2016,Safety
+Slovak Republic,2016,Safety
+United States,2016,Safety
+Canada,2016,Safety
+United Kingdom,2016,Safety
+Greece,2016,Safety
+Russia,2016,Safety
+Japan,2016,Safety
+Latvia,2016,Safety
+Colombia,2016,Safety
+Ireland,2016,Safety
+Türkiye,2016,Safety
+Chile,2016,Safety
+Mexico,2016,Safety
+Australia,2016,Safety
+Australia,2017,Safety
+Mexico,2017,Safety
+Chile,2017,Safety
+Türkiye,2017,Safety
+Colombia,2017,Safety
+Latvia,2017,Safety
+Japan,2017,Safety
+Russia,2017,Safety
+Greece,2017,Safety
+United Kingdom,2017,Safety
+Canada,2017,Safety
+Slovak Republic,2017,Safety
+Poland,2017,Safety
+Poland,2018,Safety
+Slovak Republic,2018,Safety
+Canada,2018,Safety
+United Kingdom,2018,Safety
+Greece,2018,Safety
+Russia,2018,Safety
+Japan,2018,Safety
+Colombia,2018,Safety
+Türkiye,2018,Safety
+Chile,2018,Safety
+Mexico,2018,Safety
+Australia,2018,Safety
+Australia,2019,Safety
+Mexico,2019,Safety
+Chile,2019,Safety
+Türkiye,2019,Safety
+Colombia,2019,Safety
+Japan,2019,Safety
+Russia,2019,Safety
+Greece,2019,Safety
+United Kingdom,2019,Safety
+Italy,2019,Safety
+Canada,2019,Safety
+Czechia,2019,Safety
+Slovak Republic,2019,Safety
+Poland,2019,Safety
+Slovak Republic,2020,Safety
+United States,2020,Safety
+Canada,2020,Safety
+Italy,2020,Safety
+United Kingdom,2020,Safety
+Greece,2020,Safety
+Russia,2020,Safety
+Japan,2020,Safety
+Hungary,2020,Safety
+Colombia,2020,Safety
+Costa Rica,2020,Safety
+Türkiye,2020,Safety
+Chile,2020,Safety
+Mexico,2020,Safety
+Australia,2020,Safety
+Australia,2021,Safety
+Chile,2021,Safety
+Türkiye,2021,Safety
+Colombia,2021,Safety
+Hungary,2021,Safety
+Lithuania,2021,Safety
+Japan,2021,Safety
+Greece,2021,Safety
+United Kingdom,2021,Safety
+Italy,2021,Safety
+Canada,2021,Safety
+United States,2021,Safety
+Slovak Republic,2021,Safety
+Slovak Republic,2022,Safety
+United States,2022,Safety
+Italy,2022,Safety
+United Kingdom,2022,Safety
+Greece,2022,Safety
+Japan,2022,Safety
+Lithuania,2022,Safety
+Hungary,2022,Safety
+Colombia,2022,Safety
+Türkiye,2022,Safety
+Chile,2022,Safety
+Mexico,2022,Safety
+Spain,2023,Safety
+Colombia,2023,Safety
+Hungary,2023,Safety
+Japan,2023,Safety
+Slovak Republic,2023,Safety
+Romania,2010,Safety
+Switzerland,2010,Safety
+Malta,2010,Safety
+Cyprus,2010,Safety
+Lithuania,2010,Safety
+Croatia,2010,Safety
+Belgium,2010,Safety
+Bulgaria,2010,Safety
+Denmark,2011,Safety
+Iceland,2011,Safety
+Norway,2011,Safety
+Netherlands,2011,Safety
+Bulgaria,2011,Safety
+Italy,2011,Safety
+Belgium,2011,Safety
+Croatia,2011,Safety
+Cyprus,2011,Safety
+Malta,2011,Safety
+Sweden,2011,Safety
+Switzerland,2011,Safety
+Czechia,2011,Safety
+Latvia,2011,Safety
+Portugal,2011,Safety
+Finland,2011,Safety
+Serbia,2011,Safety
+Romania,2011,Safety
+Serbia,2012,Safety
+Finland,2012,Safety
+Luxembourg,2012,Safety
+Latvia,2012,Safety
+Czechia,2012,Safety
+Switzerland,2012,Safety
+Sweden,2012,Safety
+Malta,2012,Safety
+Cyprus,2012,Safety
+Croatia,2012,Safety
+Belgium,2012,Safety
+Bulgaria,2012,Safety
+Netherlands,2012,Safety
+Norway,2012,Safety
+Iceland,2012,Safety
+Denmark,2012,Safety
+Denmark,2013,Safety
+Iceland,2013,Safety
+Norway,2013,Safety
+Netherlands,2013,Safety
+Bulgaria,2013,Safety
+Belgium,2013,Safety
+Croatia,2013,Safety
+Cyprus,2013,Safety
+Malta,2013,Safety
+Sweden,2013,Safety
+Switzerland,2013,Safety
+Czechia,2013,Safety
+Luxembourg,2013,Safety
+Finland,2013,Safety
+Serbia,2013,Safety
+Austria,2013,Safety
+Serbia,2014,Safety
+Austria,2014,Safety
+Finland,2014,Safety
+Luxembourg,2014,Safety
+Portugal,2014,Safety
+Latvia,2014,Safety
+Czechia,2014,Safety
+Switzerland,2014,Safety
+Sweden,2014,Safety
+Malta,2014,Safety
+Cyprus,2014,Safety
+Croatia,2014,Safety
+Belgium,2014,Safety
+Bulgaria,2014,Safety
+Netherlands,2014,Safety
+Norway,2014,Safety
+Iceland,2014,Safety
+Denmark,2014,Safety
+Denmark,2015,Safety
+Iceland,2015,Safety
+Norway,2015,Safety
+Netherlands,2015,Safety
+Bulgaria,2015,Safety
+Belgium,2015,Safety
+Croatia,2015,Safety
+Cyprus,2015,Safety
+Malta,2015,Safety
+Sweden,2015,Safety
+Ireland,2015,Safety
+Switzerland,2015,Safety
+Czechia,2015,Safety
+Latvia,2015,Safety
+Portugal,2015,Safety
+Luxembourg,2015,Safety
+Finland,2015,Safety
+Serbia,2015,Safety
+Austria,2015,Safety
+Romania,2016,Safety
+Estonia,2016,Safety
+Serbia,2016,Safety
+Austria,2016,Safety
+Finland,2016,Safety
+Luxembourg,2016,Safety
+Portugal,2016,Safety
+Czechia,2016,Safety
+Switzerland,2016,Safety
+Sweden,2016,Safety
+Malta,2016,Safety
+Cyprus,2016,Safety
+Croatia,2016,Safety
+France,2016,Safety
+Belgium,2016,Safety
+Slovenia,2016,Safety
+Bulgaria,2016,Safety
+Netherlands,2016,Safety
+Germany,2016,Safety
+Norway,2016,Safety
+Iceland,2016,Safety
+Denmark,2016,Safety
+Denmark,2017,Safety
+Iceland,2017,Safety
+Norway,2017,Safety
+Germany,2017,Safety
+Netherlands,2017,Safety
+Bulgaria,2017,Safety
+Slovenia,2017,Safety
+Belgium,2017,Safety
+Croatia,2017,Safety
+Cyprus,2017,Safety
+Malta,2017,Safety
+Sweden,2017,Safety
+Ireland,2017,Safety
+Switzerland,2017,Safety
+Czechia,2017,Safety
+Portugal,2017,Safety
+Luxembourg,2017,Safety
+Finland,2017,Safety
+Serbia,2017,Safety
+Austria,2017,Safety
+Estonia,2017,Safety
+Romania,2017,Safety
+Romania,2018,Safety
+Estonia,2018,Safety
+Serbia,2018,Safety
+Austria,2018,Safety
+Finland,2018,Safety
+Luxembourg,2018,Safety
+Portugal,2018,Safety
+Latvia,2018,Safety
+Czechia,2018,Safety
+Switzerland,2018,Safety
+Ireland,2018,Safety
+Sweden,2018,Safety
+Malta,2018,Safety
+Cyprus,2018,Safety
+Croatia,2018,Safety
+Belgium,2018,Safety
+Slovenia,2018,Safety
+Bulgaria,2018,Safety
+Netherlands,2018,Safety
+Germany,2018,Safety
+Norway,2018,Safety
+Iceland,2018,Safety
+Denmark,2018,Safety
+Finland,2010,Safety
+Portugal,2010,Safety
+Czechia,2010,Safety
+Slovak Republic,2010,Safety
+Sweden,2010,Safety
+Costa Rica,2010,Safety
+Spain,2010,Safety
+Italy,2010,Safety
+Netherlands,2010,Safety
+Norway,2010,Safety
+Denmark,2010,Safety
+Korea,2010,Safety
+Korea,2011,Safety
+Lithuania,2011,Safety
+Spain,2011,Safety
+Costa Rica,2011,Safety
+Costa Rica,2012,Safety
+Spain,2012,Safety
+Lithuania,2012,Safety
+Italy,2012,Safety
+Korea,2012,Safety
+Korea,2013,Safety
+Italy,2013,Safety
+Lithuania,2013,Safety
+Hungary,2013,Safety
+Spain,2013,Safety
+Costa Rica,2013,Safety
+Costa Rica,2014,Safety
+Spain,2014,Safety
+Hungary,2014,Safety
+Lithuania,2014,Safety
+Italy,2014,Safety
+Korea,2014,Safety
+Korea,2015,Safety
+Italy,2015,Safety
+Lithuania,2015,Safety
+Hungary,2015,Safety
+Spain,2015,Safety
+Costa Rica,2015,Safety
+Costa Rica,2016,Safety
+Spain,2016,Safety
+Hungary,2016,Safety
+Lithuania,2016,Safety
+Italy,2016,Safety
+Korea,2016,Safety
+Korea,2017,Safety
+Italy,2017,Safety
+France,2017,Safety
+Lithuania,2017,Safety
+Hungary,2017,Safety
+Spain,2017,Safety
+Costa Rica,2017,Safety
+United States,2017,Safety
+United States,2018,Safety
+Costa Rica,2018,Safety
+Spain,2018,Safety
+Hungary,2018,Safety
+Lithuania,2018,Safety
+France,2018,Safety
+Italy,2018,Safety
+Korea,2018,Safety
+Korea,2019,Safety
+Denmark,2019,Safety
+Norway,2019,Safety
+Slovenia,2019,Safety
+Belgium,2019,Safety
+France,2019,Safety
+Lithuania,2019,Safety
+Hungary,2019,Safety
+Spain,2019,Safety
+Costa Rica,2019,Safety
+Sweden,2019,Safety
+Ireland,2019,Safety
+Latvia,2019,Safety
+Portugal,2019,Safety
+United States,2019,Safety
+Finland,2019,Safety
+Austria,2019,Safety
+Austria,2020,Safety
+Finland,2020,Safety
+Portugal,2020,Safety
+Latvia,2020,Safety
+Czechia,2020,Safety
+Ireland,2020,Safety
+Sweden,2020,Safety
+Spain,2020,Safety
+Poland,2020,Safety
+Lithuania,2020,Safety
+France,2020,Safety
+Belgium,2020,Safety
+Slovenia,2020,Safety
+Norway,2020,Safety
+Korea,2020,Safety
+Korea,2021,Safety
+Norway,2021,Safety
+Slovenia,2021,Safety
+Mexico,2021,Safety
+Belgium,2021,Safety
+Poland,2021,Safety
+Spain,2021,Safety
+Costa Rica,2021,Safety
+Sweden,2021,Safety
+Ireland,2021,Safety
+Czechia,2021,Safety
+Latvia,2021,Safety
+Portugal,2021,Safety
+Finland,2021,Safety
+Austria,2021,Safety
+Austria,2022,Safety
+Finland,2022,Safety
+Portugal,2022,Safety
+Latvia,2022,Safety
+Czechia,2022,Safety
+Ireland,2022,Safety
+Spain,2022,Safety
+Poland,2022,Safety
+France,2022,Safety
+Belgium,2022,Safety
+Slovenia,2022,Safety
+Norway,2022,Safety
+Türkiye,2023,Safety
+Norway,2023,Safety
+Mexico,2023,Safety
+Belgium,2023,Safety
+Lithuania,2023,Safety
+Poland,2023,Safety
+Czechia,2023,Safety
+Finland,2023,Safety
+Israel,2010,Safety
+Israel,2011,Safety
+Israel,2012,Safety
+Israel,2013,Safety
+Israel,2014,Safety
+Israel,2015,Safety
+Israel,2016,Safety
+Israel,2017,Safety
+Israel,2018,Safety
+Israel,2019,Safety
+Israel,2020,Safety
+Israel,2021,Safety
+Israel,2022,Safety
+Serbia,2010,Safety
+Serbia,2019,Safety
+Malta,2019,Safety
+Bulgaria,2019,Safety
+Croatia,2019,Safety
+Iceland,2019,Safety
+Romania,2019,Safety
+Estonia,2019,Safety
+Estonia,2020,Safety
+Denmark,2020,Safety
+Romania,2020,Safety
+Iceland,2020,Safety
+Luxembourg,2020,Safety
+Croatia,2020,Safety
+Bulgaria,2020,Safety
+Malta,2020,Safety
+Serbia,2020,Safety
+Serbia,2021,Safety
+Malta,2021,Safety
+Bulgaria,2021,Safety
+Croatia,2021,Safety
+Luxembourg,2021,Safety
+Iceland,2021,Safety
+Romania,2021,Safety
+France,2021,Safety
+Estonia,2021,Safety
+Estonia,2022,Safety
+Denmark,2022,Safety
+Romania,2022,Safety
+Iceland,2022,Safety
+Luxembourg,2022,Safety
+Croatia,2022,Safety
+Bulgaria,2022,Safety
+Malta,2022,Safety
+Serbia,2022,Safety
+Serbia,2023,Safety
+Malta,2023,Safety
+Bulgaria,2023,Safety
+Croatia,2023,Safety
+Slovenia,2023,Safety
+Portugal,2023,Safety
+Germany,2023,Safety
+Iceland,2023,Safety
+Italy,2023,Safety
+Switzerland,2023,Safety
+Latvia,2023,Safety
+Austria,2023,Safety
+Romania,2023,Safety
+France,2023,Safety
+Greece,2023,Safety
+Denmark,2023,Safety
+Ireland,2023,Safety
+Estonia,2023,Safety
+Iceland,2010,Safety
+Switzerland,2019,Safety
+Germany,2019,Safety
+Netherlands,2019,Safety
+Netherlands,2020,Safety
+Switzerland,2020,Safety
+Denmark,2021,Safety
+Switzerland,2021,Safety
+Netherlands,2021,Safety
+Netherlands,2022,Safety
+Switzerland,2022,Safety
+Sweden,2022,Safety
+Sweden,2023,Safety
+Netherlands,2023,Safety
+Luxembourg,2019,Safety
+Germany,2020,Safety
+Germany,2021,Safety
+Costa Rica,2022,Safety
+Germany,2022,Safety
+Costa Rica,2023,Safety
+Australia,2020,Social connection
+Australia,2019,Social connection
+Australia,2020,Life satisfaction
+Australia,2019,Life satisfaction
+Australia,2023,Social connection
+Australia,2022,Social connection
+Australia,2021,Social connection
+Australia,2018,Social connection
+Australia,2017,Social connection
+Australia,2016,Social connection
+Australia,2015,Social connection
+Australia,2014,Social connection
+Australia,2013,Social connection
+Australia,2012,Social connection
+Australia,2011,Social connection
+Australia,2010,Social connection
+Austria,2019,Social connection
+Austria,2018,Social connection
+Austria,2017,Social connection
+Austria,2016,Social connection
+Austria,2015,Social connection
+Austria,2014,Social connection
+Austria,2013,Social connection
+Austria,2012,Social connection
+Austria,2011,Social connection
+Austria,2010,Social connection
+Austria,2022,Life satisfaction
+Austria,2021,Life satisfaction
+Austria,2018,Life satisfaction
+Austria,2013,Life satisfaction
+Austria,2022,Social connection
+Austria,2023,Social connection
+Austria,2021,Social connection
+Austria,2023,Life satisfaction
+Austria,2020,Social connection
+Belgium,2022,Life satisfaction
+Belgium,2021,Life satisfaction
+Belgium,2018,Life satisfaction
+Belgium,2013,Life satisfaction
+Belgium,2022,Social connection
+Belgium,2018,Social connection
+Belgium,2023,Social connection
+Belgium,2021,Social connection
+Belgium,2013,Social connection
+Belgium,2019,Social connection
+Belgium,2017,Social connection
+Belgium,2012,Social connection
+Belgium,2011,Social connection
+Belgium,2023,Life satisfaction
+Belgium,2020,Social connection
+Belgium,2016,Social connection
+Belgium,2015,Social connection
+Belgium,2014,Social connection
+Belgium,2010,Social connection
+Canada,2023,Social connection
+Canada,2022,Social connection
+Canada,2021,Social connection
+Canada,2020,Social connection
+Canada,2019,Social connection
+Canada,2018,Social connection
+Canada,2017,Social connection
+Canada,2016,Social connection
+Canada,2015,Social connection
+Canada,2014,Social connection
+Canada,2013,Social connection
+Canada,2012,Social connection
+Canada,2011,Social connection
+Canada,2010,Social connection
+Canada,2023,Life satisfaction
+Canada,2015,Life satisfaction
+Canada,2022,Life satisfaction
+Canada,2021,Life satisfaction
+Canada,2020,Life satisfaction
+Canada,2019,Life satisfaction
+Canada,2018,Life satisfaction
+Canada,2017,Life satisfaction
+Canada,2016,Life satisfaction
+Canada,2014,Life satisfaction
+Canada,2013,Life satisfaction
+Canada,2012,Life satisfaction
+Canada,2011,Life satisfaction
+Canada,2010,Life satisfaction
+Chile,2023,Social connection
+Chile,2022,Social connection
+Chile,2021,Social connection
+Chile,2020,Social connection
+Chile,2019,Social connection
+Chile,2018,Social connection
+Chile,2017,Social connection
+Chile,2016,Social connection
+Chile,2015,Social connection
+Chile,2014,Social connection
+Chile,2013,Social connection
+Chile,2012,Social connection
+Chile,2011,Social connection
+Chile,2010,Social connection
+Colombia,2022,Social connection
+Colombia,2021,Social connection
+Colombia,2020,Social connection
+Colombia,2019,Social connection
+Colombia,2018,Social connection
+Colombia,2022,Life satisfaction
+Colombia,2021,Life satisfaction
+Colombia,2020,Life satisfaction
+Colombia,2023,Social connection
+Colombia,2017,Social connection
+Colombia,2016,Social connection
+Colombia,2015,Social connection
+Colombia,2014,Social connection
+Colombia,2013,Social connection
+Colombia,2012,Social connection
+Colombia,2011,Social connection
+Colombia,2010,Social connection
+Colombia,2019,Life satisfaction
+Colombia,2018,Life satisfaction
+Costa Rica,2023,Social connection
+Costa Rica,2022,Social connection
+Costa Rica,2021,Social connection
+Costa Rica,2020,Social connection
+Costa Rica,2019,Social connection
+Costa Rica,2018,Social connection
+Costa Rica,2017,Social connection
+Costa Rica,2016,Social connection
+Costa Rica,2015,Social connection
+Costa Rica,2014,Social connection
+Costa Rica,2013,Social connection
+Costa Rica,2012,Social connection
+Costa Rica,2011,Social connection
+Costa Rica,2010,Social connection
+Czechia,2023,Social connection
+Czechia,2022,Social connection
+Czechia,2021,Social connection
+Czechia,2020,Social connection
+Czechia,2018,Social connection
+Czechia,2017,Social connection
+Czechia,2016,Social connection
+Czechia,2015,Social connection
+Czechia,2014,Social connection
+Czechia,2013,Social connection
+Czechia,2012,Social connection
+Czechia,2011,Social connection
+Czechia,2010,Social connection
+Czechia,2023,Life satisfaction
+Czechia,2022,Life satisfaction
+Czechia,2021,Life satisfaction
+Czechia,2018,Life satisfaction
+Czechia,2013,Life satisfaction
+Denmark,2023,Social connection
+Denmark,2022,Social connection
+Denmark,2021,Social connection
+Denmark,2020,Social connection
+Denmark,2019,Social connection
+Denmark,2018,Social connection
+Denmark,2017,Social connection
+Denmark,2016,Social connection
+Denmark,2015,Social connection
+Denmark,2014,Social connection
+Denmark,2013,Social connection
+Denmark,2012,Social connection
+Denmark,2011,Social connection
+Denmark,2010,Social connection
+Denmark,2023,Life satisfaction
+Denmark,2021,Life satisfaction
+Denmark,2018,Life satisfaction
+Denmark,2013,Life satisfaction
+Denmark,2022,Life satisfaction
+Estonia,2022,Life satisfaction
+Estonia,2021,Life satisfaction
+Estonia,2018,Life satisfaction
+Estonia,2013,Life satisfaction
+Estonia,2022,Social connection
+Estonia,2018,Social connection
+Estonia,2013,Social connection
+Estonia,2023,Social connection
+Estonia,2021,Social connection
+Estonia,2020,Social connection
+Estonia,2019,Social connection
+Estonia,2017,Social connection
+Estonia,2016,Social connection
+Estonia,2015,Social connection
+Estonia,2014,Social connection
+Estonia,2012,Social connection
+Estonia,2011,Social connection
+Finland,2023,Social connection
+Finland,2022,Social connection
+Finland,2021,Social connection
+Finland,2020,Social connection
+Finland,2019,Social connection
+Finland,2018,Social connection
+Finland,2017,Social connection
+Finland,2016,Social connection
+Finland,2015,Social connection
+Finland,2014,Social connection
+Finland,2013,Social connection
+Finland,2012,Social connection
+Finland,2011,Social connection
+Finland,2010,Social connection
+Finland,2023,Life satisfaction
+Finland,2022,Life satisfaction
+Finland,2021,Life satisfaction
+Finland,2018,Life satisfaction
+Finland,2013,Life satisfaction
+France,2022,Social connection
+France,2018,Social connection
+France,2013,Social connection
+Estonia,2023,Life satisfaction
+France,2013,Life satisfaction
+Germany,2022,Life satisfaction
+France,2023,Social connection
+France,2021,Social connection
+France,2020,Social connection
+France,2019,Social connection
+France,2017,Social connection
+France,2016,Social connection
+France,2015,Social connection
+France,2014,Social connection
+France,2012,Social connection
+France,2011,Social connection
+France,2010,Social connection
+France,2023,Life satisfaction
+France,2022,Life satisfaction
+France,2021,Life satisfaction
+France,2018,Life satisfaction
+Germany,2012,Social connection
+Germany,2022,Social connection
+Germany,2021,Social connection
+Germany,2020,Social connection
+Germany,2019,Social connection
+Germany,2018,Social connection
+Germany,2017,Social connection
+Germany,2016,Social connection
+Germany,2015,Social connection
+Germany,2014,Social connection
+Germany,2013,Social connection
+Germany,2011,Social connection
+Germany,2010,Social connection
+Germany,2023,Social connection
+Germany,2023,Life satisfaction
+Germany,2018,Life satisfaction
+Germany,2013,Life satisfaction
+Germany,2021,Life satisfaction
+Greece,2013,Life satisfaction
+Greece,2022,Social connection
+Greece,2018,Social connection
+Greece,2013,Social connection
+Greece,2023,Social connection
+Greece,2021,Social connection
+Greece,2012,Social connection
+Greece,2020,Social connection
+Greece,2019,Social connection
+Greece,2017,Social connection
+Greece,2016,Social connection
+Greece,2015,Social connection
+Greece,2014,Social connection
+Greece,2011,Social connection
+Greece,2010,Social connection
+Greece,2023,Life satisfaction
+Greece,2022,Life satisfaction
+Greece,2021,Life satisfaction
+Hungary,2023,Life satisfaction
+Hungary,2023,Social connection
+Hungary,2022,Social connection
+Hungary,2021,Social connection
+Hungary,2020,Social connection
+Hungary,2019,Social connection
+Hungary,2018,Social connection
+Hungary,2017,Social connection
+Hungary,2016,Social connection
+Hungary,2015,Social connection
+Hungary,2014,Social connection
+Hungary,2013,Social connection
+Hungary,2012,Social connection
+Hungary,2011,Social connection
+Hungary,2010,Social connection
+Hungary,2022,Life satisfaction
+Hungary,2021,Life satisfaction
+Hungary,2018,Life satisfaction
+Hungary,2013,Life satisfaction
+Iceland,2018,Social connection
+Iceland,2023,Social connection
+Iceland,2022,Social connection
+Iceland,2021,Social connection
+Iceland,2020,Social connection
+Iceland,2019,Social connection
+Iceland,2017,Social connection
+Iceland,2016,Social connection
+Iceland,2015,Social connection
+Iceland,2013,Social connection
+Iceland,2012,Social connection
+Iceland,2018,Life satisfaction
+Iceland,2013,Life satisfaction
+Ireland,2011,Social connection
+Ireland,2010,Social connection
+Ireland,2023,Social connection
+Ireland,2019,Social connection
+Ireland,2018,Social connection
+Ireland,2017,Social connection
+Ireland,2016,Social connection
+Ireland,2015,Social connection
+Ireland,2014,Social connection
+Ireland,2023,Life satisfaction
+Ireland,2022,Life satisfaction
+Ireland,2021,Life satisfaction
+Ireland,2018,Life satisfaction
+Ireland,2013,Life satisfaction
+Ireland,2022,Social connection
+Ireland,2013,Social connection
+Ireland,2021,Social connection
+Ireland,2020,Social connection
+Ireland,2012,Social connection
+Israel,2021,Social connection
+Israel,2021,Life satisfaction
+Israel,2023,Social connection
+Israel,2022,Social connection
+Israel,2020,Social connection
+Israel,2019,Social connection
+Israel,2018,Social connection
+Israel,2017,Social connection
+Israel,2016,Social connection
+Israel,2015,Social connection
+Israel,2014,Social connection
+Israel,2013,Social connection
+Israel,2012,Social connection
+Israel,2011,Social connection
+Israel,2010,Social connection
+Italy,2013,Social connection
+Italy,2012,Social connection
+Italy,2011,Social connection
+Italy,2010,Social connection
+Italy,2023,Life satisfaction
+Italy,2021,Life satisfaction
+Italy,2018,Life satisfaction
+Italy,2013,Life satisfaction
+Italy,2022,Social connection
+Italy,2018,Social connection
+Italy,2023,Social connection
+Italy,2021,Social connection
+Italy,2022,Life satisfaction
+Italy,2020,Social connection
+Italy,2019,Social connection
+Italy,2017,Social connection
+Italy,2016,Social connection
+Italy,2015,Social connection
+Italy,2014,Social connection
+Japan,2022,Social connection
+Japan,2021,Social connection
+Japan,2023,Social connection
+Japan,2020,Social connection
+Japan,2019,Social connection
+Japan,2023,Life satisfaction
+Japan,2022,Life satisfaction
+Japan,2021,Life satisfaction
+Japan,2020,Life satisfaction
+Japan,2019,Life satisfaction
+Japan,2018,Social connection
+Japan,2017,Social connection
+Japan,2016,Social connection
+Japan,2015,Social connection
+Japan,2014,Social connection
+Japan,2013,Social connection
+Japan,2012,Social connection
+Japan,2011,Social connection
+Japan,2010,Social connection
+Korea,2019,Life satisfaction
+Korea,2018,Life satisfaction
+Korea,2017,Life satisfaction
+Korea,2016,Life satisfaction
+Korea,2015,Life satisfaction
+Korea,2014,Life satisfaction
+Korea,2013,Life satisfaction
+Korea,2019,Social connection
+Korea,2018,Social connection
+Korea,2017,Social connection
+Korea,2016,Social connection
+Korea,2015,Social connection
+Korea,2014,Social connection
+Korea,2013,Social connection
+Korea,2022,Social connection
+Korea,2021,Social connection
+Korea,2020,Social connection
+Korea,2022,Life satisfaction
+Korea,2021,Life satisfaction
+Korea,2020,Life satisfaction
+Korea,2023,Social connection
+Korea,2012,Social connection
+Korea,2011,Social connection
+Korea,2010,Social connection
+Latvia,2011,Social connection
+Latvia,2023,Social connection
+Latvia,2022,Social connection
+Latvia,2021,Social connection
+Latvia,2020,Social connection
+Latvia,2019,Social connection
+Latvia,2018,Social connection
+Latvia,2017,Social connection
+Latvia,2016,Social connection
+Latvia,2015,Social connection
+Latvia,2014,Social connection
+Latvia,2013,Social connection
+Latvia,2012,Social connection
+Latvia,2023,Life satisfaction
+Latvia,2022,Life satisfaction
+Latvia,2021,Life satisfaction
+Latvia,2018,Life satisfaction
+Latvia,2013,Life satisfaction
+Greece,2018,Life satisfaction
+Lithuania,2018,Social connection
+Lithuania,2023,Life satisfaction
+Lithuania,2013,Life satisfaction
+Lithuania,2013,Social connection
+Lithuania,2023,Social connection
+Lithuania,2022,Social connection
+Lithuania,2021,Social connection
+Lithuania,2020,Social connection
+Lithuania,2019,Social connection
+Lithuania,2017,Social connection
+Lithuania,2016,Social connection
+Lithuania,2015,Social connection
+Lithuania,2014,Social connection
+Lithuania,2012,Social connection
+Lithuania,2011,Social connection
+Lithuania,2010,Social connection
+Lithuania,2022,Life satisfaction
+Lithuania,2021,Life satisfaction
+Lithuania,2018,Life satisfaction
+Luxembourg,2018,Social connection
+Luxembourg,2017,Social connection
+Luxembourg,2016,Social connection
+Luxembourg,2015,Social connection
+Luxembourg,2014,Social connection
+Luxembourg,2013,Social connection
+Luxembourg,2012,Social connection
+Luxembourg,2011,Social connection
+Luxembourg,2010,Social connection
+Luxembourg,2023,Social connection
+Luxembourg,2022,Social connection
+Luxembourg,2019,Social connection
+Luxembourg,2023,Life satisfaction
+Luxembourg,2022,Life satisfaction
+Luxembourg,2021,Life satisfaction
+Luxembourg,2018,Life satisfaction
+Luxembourg,2013,Life satisfaction
+Luxembourg,2021,Social connection
+Mexico,2023,Social connection
+Mexico,2022,Social connection
+Mexico,2021,Social connection
+Mexico,2020,Social connection
+Mexico,2019,Social connection
+Mexico,2018,Social connection
+Mexico,2017,Social connection
+Mexico,2016,Social connection
+Mexico,2015,Social connection
+Mexico,2014,Social connection
+Mexico,2013,Social connection
+Mexico,2012,Social connection
+Mexico,2011,Social connection
+Mexico,2010,Social connection
+Mexico,2021,Life satisfaction
+Netherlands,2013,Social connection
+Netherlands,2022,Social connection
+Netherlands,2018,Social connection
+Netherlands,2023,Social connection
+Netherlands,2021,Social connection
+Netherlands,2016,Social connection
+Netherlands,2015,Social connection
+Netherlands,2014,Social connection
+Netherlands,2022,Life satisfaction
+Netherlands,2020,Social connection
+Netherlands,2019,Social connection
+Netherlands,2017,Social connection
+Netherlands,2012,Social connection
+Netherlands,2011,Social connection
+Netherlands,2010,Social connection
+Netherlands,2023,Life satisfaction
+Netherlands,2021,Life satisfaction
+Netherlands,2018,Life satisfaction
+Netherlands,2013,Life satisfaction
+New Zealand,2021,Social connection
+New Zealand,2018,Social connection
+New Zealand,2016,Social connection
+New Zealand,2014,Social connection
+New Zealand,2021,Life satisfaction
+New Zealand,2018,Life satisfaction
+New Zealand,2016,Life satisfaction
+New Zealand,2014,Life satisfaction
+New Zealand,2023,Social connection
+New Zealand,2022,Social connection
+New Zealand,2020,Social connection
+New Zealand,2019,Social connection
+New Zealand,2017,Social connection
+New Zealand,2015,Social connection
+New Zealand,2013,Social connection
+New Zealand,2012,Social connection
+New Zealand,2011,Social connection
+New Zealand,2010,Social connection
+New Zealand,2023,Life satisfaction
+Norway,2019,Social connection
+Norway,2018,Social connection
+Norway,2017,Social connection
+Norway,2016,Social connection
+Norway,2015,Social connection
+Norway,2014,Social connection
+Norway,2012,Social connection
+Norway,2023,Social connection
+Norway,2022,Social connection
+Norway,2021,Social connection
+Norway,2020,Social connection
+Norway,2023,Life satisfaction
+Norway,2022,Life satisfaction
+Norway,2018,Life satisfaction
+Norway,2013,Life satisfaction
+Norway,2013,Social connection
+Norway,2021,Life satisfaction
+Norway,2010,Social connection
+Poland,2018,Social connection
+Poland,2013,Social connection
+Poland,2022,Social connection
+Poland,2023,Social connection
+Poland,2021,Social connection
+Poland,2012,Social connection
+Poland,2020,Social connection
+Poland,2019,Social connection
+Poland,2017,Social connection
+Poland,2016,Social connection
+Poland,2015,Social connection
+Poland,2014,Social connection
+Poland,2011,Social connection
+Poland,2010,Social connection
+Poland,2023,Life satisfaction
+Poland,2022,Life satisfaction
+Poland,2021,Life satisfaction
+Poland,2018,Life satisfaction
+Poland,2013,Life satisfaction
+Portugal,2023,Social connection
+Portugal,2022,Social connection
+Portugal,2021,Social connection
+Portugal,2018,Social connection
+Portugal,2013,Social connection
+Portugal,2020,Social connection
+Portugal,2019,Social connection
+Portugal,2017,Social connection
+Portugal,2016,Social connection
+Portugal,2015,Social connection
+Portugal,2014,Social connection
+Portugal,2012,Social connection
+Portugal,2011,Social connection
+Portugal,2010,Social connection
+Portugal,2023,Life satisfaction
+Portugal,2022,Life satisfaction
+Portugal,2021,Life satisfaction
+Portugal,2018,Life satisfaction
+Portugal,2013,Life satisfaction
+Slovak Republic,2021,Social connection
+Slovak Republic,2020,Social connection
+Slovak Republic,2019,Social connection
+Slovak Republic,2018,Social connection
+Slovak Republic,2017,Social connection
+Slovak Republic,2016,Social connection
+Slovak Republic,2015,Social connection
+Slovak Republic,2014,Social connection
+Slovak Republic,2013,Social connection
+Slovak Republic,2012,Social connection
+Slovak Republic,2011,Social connection
+Slovak Republic,2023,Social connection
+Slovak Republic,2022,Social connection
+Slovak Republic,2010,Social connection
+Slovak Republic,2023,Life satisfaction
+Slovak Republic,2022,Life satisfaction
+Slovak Republic,2018,Life satisfaction
+Slovak Republic,2013,Life satisfaction
+Slovak Republic,2021,Life satisfaction
+Slovenia,2022,Social connection
+Slovenia,2018,Life satisfaction
+Slovenia,2023,Social connection
+Slovenia,2021,Social connection
+Slovenia,2020,Social connection
+Slovenia,2019,Social connection
+Slovenia,2018,Social connection
+Slovenia,2017,Social connection
+Slovenia,2016,Social connection
+Slovenia,2015,Social connection
+Slovenia,2014,Social connection
+Slovenia,2013,Social connection
+Slovenia,2012,Social connection
+Slovenia,2011,Social connection
+Slovenia,2010,Social connection
+Slovenia,2023,Life satisfaction
+Slovenia,2022,Life satisfaction
+Slovenia,2021,Life satisfaction
+Slovenia,2013,Life satisfaction
+Spain,2018,Social connection
+Spain,2017,Social connection
+Spain,2016,Social connection
+Spain,2015,Social connection
+Spain,2014,Social connection
+Spain,2013,Social connection
+Spain,2012,Social connection
+Spain,2011,Social connection
+Spain,2010,Social connection
+Spain,2023,Life satisfaction
+Spain,2022,Life satisfaction
+Spain,2021,Life satisfaction
+Spain,2018,Life satisfaction
+Spain,2013,Life satisfaction
+Spain,2022,Social connection
+Spain,2023,Social connection
+Spain,2021,Social connection
+Spain,2020,Social connection
+Spain,2019,Social connection
+Sweden,2018,Social connection
+Sweden,2018,Life satisfaction
+Sweden,2023,Life satisfaction
+Sweden,2023,Social connection
+Sweden,2022,Social connection
+Sweden,2021,Social connection
+Sweden,2020,Social connection
+Sweden,2019,Social connection
+Sweden,2017,Social connection
+Sweden,2016,Social connection
+Sweden,2015,Social connection
+Sweden,2014,Social connection
+Sweden,2013,Social connection
+Sweden,2012,Social connection
+Sweden,2011,Social connection
+Sweden,2010,Social connection
+Sweden,2022,Life satisfaction
+Sweden,2021,Life satisfaction
+Sweden,2013,Life satisfaction
+Switzerland,2018,Social connection
+Switzerland,2013,Life satisfaction
+Switzerland,2016,Social connection
+Switzerland,2015,Social connection
+Switzerland,2014,Social connection
+Switzerland,2022,Social connection
+Switzerland,2021,Social connection
+Switzerland,2020,Social connection
+Switzerland,2019,Social connection
+Switzerland,2017,Social connection
+Switzerland,2012,Social connection
+Switzerland,2011,Social connection
+Switzerland,2010,Social connection
+Switzerland,2020,Life satisfaction
+Switzerland,2019,Life satisfaction
+Switzerland,2017,Life satisfaction
+Switzerland,2016,Life satisfaction
+Switzerland,2015,Life satisfaction
+Switzerland,2014,Life satisfaction
+Switzerland,2012,Life satisfaction
+Switzerland,2011,Life satisfaction
+Switzerland,2010,Life satisfaction
+Switzerland,2023,Social connection
+Switzerland,2023,Life satisfaction
+Switzerland,2022,Life satisfaction
+Switzerland,2013,Social connection
+Switzerland,2021,Life satisfaction
+Türkiye,2013,Life satisfaction
+Türkiye,2023,Life satisfaction
+Türkiye,2022,Life satisfaction
+Türkiye,2021,Life satisfaction
+Türkiye,2018,Life satisfaction
+Türkiye,2022,Social connection
+Türkiye,2018,Social connection
+Türkiye,2013,Social connection
+Türkiye,2014,Social connection
+Türkiye,2023,Social connection
+Türkiye,2021,Social connection
+Türkiye,2020,Social connection
+Türkiye,2019,Social connection
+Türkiye,2017,Social connection
+Türkiye,2016,Social connection
+Türkiye,2015,Social connection
+Türkiye,2012,Social connection
+Türkiye,2011,Social connection
+Türkiye,2010,Social connection
+United Kingdom,2019,Social connection
+United Kingdom,2017,Social connection
+United Kingdom,2022,Life satisfaction
+United Kingdom,2021,Life satisfaction
+Switzerland,2018,Life satisfaction
+United Kingdom,2020,Life satisfaction
+United Kingdom,2019,Life satisfaction
+United Kingdom,2018,Life satisfaction
+United Kingdom,2017,Life satisfaction
+United Kingdom,2016,Life satisfaction
+United Kingdom,2015,Life satisfaction
+United Kingdom,2014,Life satisfaction
+United Kingdom,2013,Life satisfaction
+United Kingdom,2012,Life satisfaction
+United Kingdom,2011,Life satisfaction
+United Kingdom,2014,Social connection
+United Kingdom,2023,Social connection
+United Kingdom,2022,Social connection
+United Kingdom,2021,Social connection
+United Kingdom,2020,Social connection
+United Kingdom,2018,Social connection
+United Kingdom,2016,Social connection
+United Kingdom,2015,Social connection
+United Kingdom,2013,Social connection
+United Kingdom,2012,Social connection
+United Kingdom,2011,Social connection
+United Kingdom,2010,Social connection
+United States,2018,Social connection
+United States,2017,Social connection
+United States,2010,Social connection
+United States,2023,Social connection
+United States,2022,Social connection
+United States,2021,Social connection
+United States,2020,Social connection
+United States,2019,Social connection
+United States,2016,Social connection
+United States,2015,Social connection
+United States,2014,Social connection
+United States,2013,Social connection
+United States,2012,Social connection
+United States,2011,Social connection
+Argentina,2023,Social connection
+Argentina,2022,Social connection
+Argentina,2021,Social connection
+Argentina,2020,Social connection
+Argentina,2019,Social connection
+Argentina,2018,Social connection
+Argentina,2017,Social connection
+Argentina,2016,Social connection
+Argentina,2015,Social connection
+Argentina,2014,Social connection
+Argentina,2013,Social connection
+Argentina,2012,Social connection
+Argentina,2011,Social connection
+Argentina,2010,Social connection
+Brazil,2023,Social connection
+Brazil,2022,Social connection
+Brazil,2021,Social connection
+Brazil,2020,Social connection
+Brazil,2019,Social connection
+Brazil,2018,Social connection
+Brazil,2017,Social connection
+Brazil,2016,Social connection
+Brazil,2015,Social connection
+Brazil,2014,Social connection
+Brazil,2013,Social connection
+Brazil,2012,Social connection
+Brazil,2011,Social connection
+Brazil,2010,Social connection
+Bulgaria,2011,Social connection
+Bulgaria,2010,Social connection
+Bulgaria,2023,Life satisfaction
+Bulgaria,2022,Life satisfaction
+Bulgaria,2021,Life satisfaction
+Bulgaria,2018,Life satisfaction
+Bulgaria,2013,Life satisfaction
+Bulgaria,2022,Social connection
+Bulgaria,2018,Social connection
+Bulgaria,2013,Social connection
+Bulgaria,2023,Social connection
+Bulgaria,2021,Social connection
+Bulgaria,2020,Social connection
+Bulgaria,2019,Social connection
+Bulgaria,2017,Social connection
+Bulgaria,2016,Social connection
+Bulgaria,2015,Social connection
+Bulgaria,2014,Social connection
+Bulgaria,2012,Social connection
+Croatia,2018,Social connection
+Croatia,2017,Social connection
+Croatia,2016,Social connection
+Croatia,2015,Social connection
+Croatia,2014,Social connection
+Croatia,2013,Social connection
+Croatia,2012,Social connection
+Croatia,2011,Social connection
+Croatia,2010,Social connection
+Croatia,2023,Life satisfaction
+Croatia,2022,Life satisfaction
+Croatia,2021,Life satisfaction
+Croatia,2018,Life satisfaction
+Croatia,2013,Life satisfaction
+Croatia,2022,Social connection
+Croatia,2023,Social connection
+Croatia,2021,Social connection
+Croatia,2020,Social connection
+Croatia,2019,Social connection
+Indonesia,2014,Social connection
+Indonesia,2013,Social connection
+Indonesia,2012,Social connection
+Indonesia,2011,Social connection
+Indonesia,2010,Social connection
+Indonesia,2023,Social connection
+Indonesia,2022,Social connection
+Indonesia,2021,Social connection
+Indonesia,2020,Social connection
+Indonesia,2019,Social connection
+Indonesia,2018,Social connection
+Indonesia,2017,Social connection
+Indonesia,2016,Social connection
+Indonesia,2015,Social connection
+Peru,2023,Social connection
+Peru,2022,Social connection
+Peru,2021,Social connection
+Peru,2020,Social connection
+Peru,2019,Social connection
+Peru,2018,Social connection
+Peru,2017,Social connection
+Peru,2016,Social connection
+Peru,2015,Social connection
+Peru,2014,Social connection
+Peru,2013,Social connection
+Peru,2012,Social connection
+Peru,2011,Social connection
+Peru,2010,Social connection
+Romania,2023,Social connection
+Romania,2022,Social connection
+Romania,2021,Social connection
+Romania,2020,Social connection
+Romania,2019,Social connection
+Romania,2018,Social connection
+Romania,2017,Social connection
+Romania,2016,Social connection
+Romania,2015,Social connection
+Romania,2014,Social connection
+Romania,2013,Social connection
+Romania,2012,Social connection
+Romania,2011,Social connection
+Romania,2010,Social connection
+Romania,2023,Life satisfaction
+Romania,2022,Life satisfaction
+Romania,2021,Life satisfaction
+Romania,2018,Life satisfaction
+Romania,2013,Life satisfaction
+South Africa,2023,Social connection
+South Africa,2022,Social connection
+South Africa,2021,Social connection
+South Africa,2020,Social connection
+South Africa,2019,Social connection
+South Africa,2018,Social connection
+South Africa,2017,Social connection
+South Africa,2016,Social connection
+South Africa,2015,Social connection
+South Africa,2014,Social connection
+South Africa,2013,Social connection
+South Africa,2012,Social connection
+South Africa,2011,Social connection
+South Africa,2010,Social connection
+Thailand,2023,Social connection
+Thailand,2022,Social connection
+Thailand,2021,Social connection
+Thailand,2020,Social connection
+Thailand,2019,Social connection
+Thailand,2018,Social connection
+Thailand,2017,Social connection
+Thailand,2016,Social connection
+Thailand,2015,Social connection
+Thailand,2014,Social connection
+Thailand,2013,Social connection
+Thailand,2012,Social connection
+Thailand,2011,Social connection
+Thailand,2010,Social connection
